@@ -1,5 +1,5 @@
 # Testing_ZhongGuoXiaoHuozi_Nhom7
-49.01.104.084 - Nguyễn Lương Hoàng Long - QA
+49.01.104.084 - Nguyễn Lương Hoàng Long - Đăng ký, đăng nhập và kiểm tra khách chưa đăng nhập bị chặn đặt hàng — FR-01, FR-02 và điều kiện ở FR-09
 
 49.01.104.029 - Hoàng Đạo Duy Đạt - Thiết kế test case
 
