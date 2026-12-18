@@ -10,7 +10,7 @@ module.exports = {
   coverageProvider: 'babel',
   coverageReporters: ['text', 'text-summary', 'json-summary', 'lcov', 'html'],
   coverageThreshold: {
-    './app/services/authHandlers.ts': { functions: 80 },
+    global: { functions: 80 },
   },
   clearMocks: true,
 };

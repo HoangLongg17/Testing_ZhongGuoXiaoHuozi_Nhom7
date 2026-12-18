@@ -1,22 +1,14 @@
-
 > coffeeapp@1.0.0 test:whitebox:coverage
-> jest --runInBand --coverage --verbose
+> jest --config ../tests/jest.config.cjs --runInBand --coverage --verbose
 
------------------|---------|----------|---------|---------|-------------------
-File             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
------------------|---------|----------|---------|---------|-------------------
-All files        |     100 |      100 |     100 |     100 |                   
- authHandlers.ts |     100 |      100 |     100 |     100 |                   
------------------|---------|----------|---------|---------|-------------------
-
-=============================== Coverage summary ===============================
-Statements   : 100% ( 25/25 )
-Branches     : 100% ( 18/18 )
-Functions    : 100% ( 4/4 )
-Lines        : 100% ( 25/25 )
-================================================================================
+PASS tests/unit/whitebox-auth-paths.test.js
 Test Suites: 1 passed, 1 total
-Tests:       17 passed, 17 total
+Tests:       18 passed, 18 total
 Snapshots:   0 total
-Time:        2.069 s
-Ran all test suites.
+
+File coverage: app/services/authHandlers.ts
+Statements: 26/26 (100%)
+Branches:   18/18 (100%)
+Functions:  4/4 (100%)
+Lines:      26/26 (100%)
+Threshold:  functions >= 80% (passed)

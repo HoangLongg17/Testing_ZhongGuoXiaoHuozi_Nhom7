@@ -11,7 +11,8 @@
     "lint": "expo lint",
     "emulators": "firebase emulators:start --project demo-teliet-test",
     "test:whitebox": "jest --config ../tests/jest.config.cjs --runInBand --verbose",
-    "test:whitebox:coverage": "jest --config ../tests/jest.config.cjs --runInBand --coverage --verbose"
+    "test:whitebox:coverage": "jest --config ../tests/jest.config.cjs --runInBand --coverage --verbose",
+    "test:ui:long": "playwright test --config ../tests/ui/playwright.config.cjs"
   },
   "dependencies": {
     "@expo/vector-icons": "^15.0.3",
@@ -48,6 +49,7 @@
     "react-native-worklets": "0.13.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/jest": "^30.0.0",
     "@types/react": "~19.3.0",
     "eslint": "^9.25.0",

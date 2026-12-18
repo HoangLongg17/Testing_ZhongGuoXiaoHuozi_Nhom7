@@ -36,6 +36,7 @@ export default function RegisterScreen() {
       </Text>
 
       <TextInput
+        testID="register-full-name"
         placeholder="Họ tên"
         value={fullName}
         onChangeText={setFullName}
@@ -43,6 +44,7 @@ export default function RegisterScreen() {
       />
 
       <TextInput
+        testID="register-email"
         placeholder="Email"
         value={email}
         onChangeText={setEmail}
@@ -52,6 +54,7 @@ export default function RegisterScreen() {
       />
 
       <TextInput
+        testID="register-password"
         placeholder="Mật khẩu"
         secureTextEntry
         value={password}
@@ -60,6 +63,7 @@ export default function RegisterScreen() {
       />
 
       <TextInput
+        testID="register-phone"
         placeholder="Số điện thoại"
         value={phone}
         onChangeText={setPhone}
@@ -67,7 +71,7 @@ export default function RegisterScreen() {
         style={{ borderBottomWidth: 1, marginBottom: 16 }}
       />
 
-      <Button title="Đăng ký" onPress={handleRegister} />
+      <Button testID="register-submit" title="Đăng ký" onPress={handleRegister} />
     </View>
   );
 }

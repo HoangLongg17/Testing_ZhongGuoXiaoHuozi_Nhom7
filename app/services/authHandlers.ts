@@ -77,7 +77,8 @@ export async function registerWithEmail({
   Alert,
   router,
 }: RegisterInput): Promise<void> {
-  if (!fullName || !email || !password || !phone) {
+  const trimmedFullName = fullName.trim();
+  if (!trimmedFullName || !email || !password || !phone) {
     Alert.alert("Lỗi", "Vui lòng nhập đầy đủ thông tin");
     return;
   }
@@ -89,7 +90,7 @@ export async function registerWithEmail({
 
     // Lưu thêm thông tin vào Firestore
     await setDoc(doc(db, "Users", user.uid), {
-      fullName,
+      fullName: trimmedFullName,
       email,
       phone,
       createdAt: new Date(),

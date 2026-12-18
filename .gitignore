@@ -4,3 +4,5 @@
 **/.env*.local
 **/*-debug.log
 /app/outputs/
+/docs/step7/playwright-report/
+/docs/step7/playwright-results/
