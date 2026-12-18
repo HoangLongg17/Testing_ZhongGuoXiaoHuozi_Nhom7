@@ -22,10 +22,12 @@ jobs:
           cache-dependency-path: app/package-lock.json
 
       - name: Install dependencies
-        run: npm ci --ignore-scripts --prefix app
+        working-directory: app
+        run: npm ci --ignore-scripts
 
       - name: Run Jest and coverage
-        run: npm run test:whitebox:coverage --prefix app
+        working-directory: app
+        run: npm run test:whitebox:coverage
 
       - name: Upload Istanbul report
         if: always()
