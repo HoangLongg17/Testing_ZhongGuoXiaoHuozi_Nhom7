@@ -23,7 +23,7 @@ jobs:
 
       - name: Install dependencies
         working-directory: app
-        run: npm ci --ignore-scripts
+        run: npm ci --ignore-scripts --legacy-peer-deps
 
       - name: Run Jest and coverage
         working-directory: app
