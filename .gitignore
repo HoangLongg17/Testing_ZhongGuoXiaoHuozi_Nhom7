@@ -1,0 +1,6 @@
+# Local dependencies and generated runtime files
+**/node_modules/
+**/.expo/
+**/.env*.local
+**/*-debug.log
+/app/outputs/

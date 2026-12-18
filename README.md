@@ -180,3 +180,24 @@ Tất cả thành viên cùng tham gia review ca kiểm thử, chạy Regression
 | Phiên bản | Ngày | Nội dung |
 |---|---|---|
 | 0.1 | 03/11/2026 | Kế hoạch kiểm thử nháp |
+
+## Cấu trúc repo và cách chạy White Box
+
+- app/: mã nguồn TELIET và cấu hình chạy ứng dụng.
+- tests/unit/: Jest White Box của Nguyễn Lương Hoàng Long.
+- tests/ui/: hướng dẫn/trạng thái kiểm thử giao diện tự động.
+- tests/data/: ghi chú dữ liệu kiểm thử.
+- docs/: SRS, hồ sơ Excel và báo cáo coverage.
+- .github/workflows/ci.yml: chạy Jest khi push hoặc pull request.
+
+Để chạy bộ White Box trên máy mới, cần Node.js 18 trở lên và npm. Trong PowerShell:
+
+    cd app
+    npm ci
+    npm run test:whitebox
+    npm run test:whitebox:coverage
+
+Cấu hình Firebase chỉ cần khi chạy ứng dụng hoặc emulator. Sao chép app/.env.example thành app/.env.local và điền cấu hình của môi trường thử nghiệm; không commit file .env.local. Xem app/FIREBASE_EMULATOR.md để khởi động emulator.
+
+Báo cáo coverage đã lưu tại docs/coverage/whitebox/istanbul/index.html. Workflow CI hiện chạy bộ Jest White Box; UI automation Maestro chưa được bổ sung.
+
