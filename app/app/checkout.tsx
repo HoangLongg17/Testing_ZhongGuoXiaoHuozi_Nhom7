@@ -234,7 +234,7 @@ export default function CheckoutScreen() {
 
       {/* Footer */}
       <View style={styles.footer}>
-        <TouchableOpacity style={styles.orderButton} onPress={handlePlaceOrder}>
+          <TouchableOpacity testID="checkout-place-order" style={styles.orderButton} onPress={handlePlaceOrder}>
           <Text style={styles.orderText}>
             ĐẶT HÀNG ({finalPrice.toLocaleString("vi-VN")} ₫)
           </Text>

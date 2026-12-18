@@ -31,6 +31,7 @@ export default function LoginScreen() {
 
       {/* Ô nhập email */}
       <TextInput
+        testID="login-email"
         placeholder="Email"
         value={email}
         onChangeText={setEmail}
@@ -48,6 +49,7 @@ export default function LoginScreen() {
 
       {/* Ô nhập mật khẩu */}
       <TextInput
+        testID="login-password"
         placeholder="Mật khẩu"
         secureTextEntry
         value={password}
@@ -63,10 +65,10 @@ export default function LoginScreen() {
       />
 
       {/* Nút đăng nhập */}
-      <Button title="Đăng nhập" onPress={handleLogin} />
+      <Button testID="login-submit" title="Đăng nhập" onPress={handleLogin} />
 
       {/* Link đăng ký */}
-      <TouchableOpacity onPress={() => router.push("/register")} style={{ marginTop: 20 }}>
+      <TouchableOpacity testID="login-register" onPress={() => router.push("/register")} style={{ marginTop: 20 }}>
         <Text style={{ fontSize: 14, color: "#555" }}>
           Chưa có tài khoản? <Text style={{ color: "#d00000" }}>Đăng ký</Text>
         </Text>

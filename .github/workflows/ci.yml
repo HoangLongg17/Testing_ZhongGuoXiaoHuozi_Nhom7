@@ -1,4 +1,4 @@
-name: White-box CI
+name: Step 7 Long Tests
 
 on:
   push:
@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 jobs:
-  jest-whitebox:
+  step7-long:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -24,8 +24,17 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts --prefix app
 
+      - name: Install Playwright browser
+        working-directory: app
+        run: npx playwright install --with-deps chromium
+
       - name: Run Jest and coverage
-        run: npm run test:whitebox:coverage --prefix app
+        working-directory: app
+        run: npm run test:whitebox:coverage
+
+      - name: Run Long UI regression tests
+        working-directory: app
+        run: npm run test:ui:long
 
       - name: Upload Istanbul report
         if: always()
@@ -33,5 +42,14 @@ jobs:
         with:
           name: istanbul-whitebox-coverage
           path: docs/coverage/whitebox/istanbul/
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-auth-report
+          path: docs/step7/playwright-report/
           if-no-files-found: warn
           retention-days: 14

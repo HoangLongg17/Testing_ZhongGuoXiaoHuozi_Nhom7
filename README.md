@@ -185,19 +185,20 @@ Tất cả thành viên cùng tham gia review ca kiểm thử, chạy Regression
 
 - app/: mã nguồn TELIET và cấu hình chạy ứng dụng.
 - tests/unit/: Jest White Box của Nguyễn Lương Hoàng Long.
-- tests/ui/: hướng dẫn/trạng thái kiểm thử giao diện tự động.
+- tests/ui/: Playwright UI auth tests và Page Objects của Long.
 - tests/data/: ghi chú dữ liệu kiểm thử.
 - docs/: SRS, hồ sơ Excel và báo cáo coverage.
-- .github/workflows/ci.yml: chạy Jest khi push hoặc pull request.
+- .github/workflows/ci.yml: chạy Jest coverage và Playwright UI tests khi push hoặc pull request.
 
-Để chạy bộ White Box trên máy mới, cần Node.js 18 trở lên và npm. Trong PowerShell:
+Để chạy bộ kiểm thử Step 7 trên máy mới, cần Node.js 22 và npm. Trong PowerShell:
 
     cd app
     npm ci
-    npm run test:whitebox
+    npx playwright install chromium
     npm run test:whitebox:coverage
+    npm run test:ui:long
 
-Cấu hình Firebase chỉ cần khi chạy ứng dụng hoặc emulator. Sao chép app/.env.example thành app/.env.local và điền cấu hình của môi trường thử nghiệm; không commit file .env.local. Xem app/FIREBASE_EMULATOR.md để khởi động emulator.
+Cấu hình UI suite dùng Firebase Emulator mode với giá trị giả lập; không gọi Firebase production và không cần `.env.local`. `tests/ui/playwright.config.cjs` thiết lập môi trường này cho Expo Web. Khi chạy app hoặc emulator ngoài bộ UI này, sao chép app/.env.example thành app/.env.local và điền cấu hình môi trường thử nghiệm; không commit file `.env.local`. Xem app/FIREBASE_EMULATOR.md để khởi động emulator.
 
-Báo cáo coverage đã lưu tại docs/coverage/whitebox/istanbul/index.html. Workflow CI hiện chạy bộ Jest White Box; UI automation Maestro chưa được bổ sung.
+Báo cáo Istanbul được tạo tại docs/coverage/whitebox/istanbul/index.html. Workflow CI chạy Jest và Playwright, sau đó lưu báo cáo coverage cùng HTML report làm artifacts.
 

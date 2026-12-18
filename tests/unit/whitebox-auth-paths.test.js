@@ -198,13 +198,22 @@ describe('Long White Box: registerWithEmail', () => {
     record(outcomes, 'register.setDoc', 'error');
   });
 
-  test('regression: a whitespace-only full name is accepted by the current handler', async () => {
+  test('regression: rejects a whitespace-only full name before creating an Auth user', async () => {
     const h = createHarness({ fullName: '   ' });
     await h.register();
 
+    expect(h.scope.createUserWithEmailAndPassword).not.toHaveBeenCalled();
+    expect(h.scope.setDoc).not.toHaveBeenCalled();
+    expect(alertCalls(h)[0][1]).toBe('Vui lòng nhập đầy đủ thông tin');
+    record(outcomes, 'register.required', 'true');
+  });
+
+  test('regression: trims a valid full name before writing the profile', async () => {
+    const h = createHarness({ fullName: '  Long QA  ' });
+    await h.register();
+
     expect(h.scope.createUserWithEmailAndPassword).toHaveBeenCalledTimes(1);
-    expect(h.scope.setDoc).toHaveBeenCalledTimes(1);
-    expect(alertCalls(h).some(([title]) => title === 'Chúc mừng')).toBe(true);
+    expect(h.scope.setDoc.mock.calls[0][1].fullName).toBe('Long QA');
     record(outcomes, 'register.required', 'false');
     record(outcomes, 'register.createUser', 'success');
     record(outcomes, 'register.setDoc', 'success');
