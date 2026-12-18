@@ -77,10 +77,12 @@ export async function registerWithEmail({
   Alert,
   router,
 }: RegisterInput): Promise<void> {
-  if (!fullName || !email || !password || !phone) {
+  if (!fullName.trim() || !email || !password || !phone) {
     Alert.alert("Lỗi", "Vui lòng nhập đầy đủ thông tin");
     return;
   }
+
+  const normalizedFullName = fullName.trim();
 
   try {
     // Đăng ký bằng Firebase Auth
@@ -89,7 +91,7 @@ export async function registerWithEmail({
 
     // Lưu thêm thông tin vào Firestore
     await setDoc(doc(db, "Users", user.uid), {
-      fullName,
+      fullName: normalizedFullName,
       email,
       phone,
       createdAt: new Date(),

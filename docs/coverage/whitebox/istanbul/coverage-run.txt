@@ -1,6 +1,6 @@
 
 > coffeeapp@1.0.0 test:whitebox:coverage
-> jest --runInBand --coverage --verbose
+> jest --config ../tests/jest.config.cjs --runInBand --coverage --verbose
 
 -----------------|---------|----------|---------|---------|-------------------
 File             | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
@@ -10,13 +10,13 @@ All files        |     100 |      100 |     100 |     100 |
 -----------------|---------|----------|---------|---------|-------------------
 
 =============================== Coverage summary ===============================
-Statements   : 100% ( 25/25 )
+Statements   : 100% ( 26/26 )
 Branches     : 100% ( 18/18 )
 Functions    : 100% ( 4/4 )
-Lines        : 100% ( 25/25 )
+Lines        : 100% ( 26/26 )
 ================================================================================
 Test Suites: 1 passed, 1 total
 Tests:       17 passed, 17 total
 Snapshots:   0 total
-Time:        2.069 s
+Time:        1.673 s
 Ran all test suites.

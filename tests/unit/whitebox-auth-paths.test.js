@@ -170,11 +170,12 @@ describe('Long White Box: registerWithEmail', () => {
   });
 
   test('R-P5: writes the Firestore profile and the OK action opens Login', async () => {
-    const h = createHarness();
+    const h = createHarness({ fullName: '  Long QA  ' });
     await h.register();
 
     expect(h.scope.createUserWithEmailAndPassword).toHaveBeenCalledTimes(1);
     expect(h.scope.setDoc).toHaveBeenCalledTimes(1);
+    expect(h.scope.setDoc.mock.calls[0][1].fullName).toBe('Long QA');
     const success = alertCalls(h).find(([title]) => title === 'Chúc mừng');
     expect(success).toBeDefined();
     success[2][0].onPress();
@@ -198,16 +199,15 @@ describe('Long White Box: registerWithEmail', () => {
     record(outcomes, 'register.setDoc', 'error');
   });
 
-  test('regression: a whitespace-only full name is accepted by the current handler', async () => {
+  test('R-P7: rejects a whitespace-only full name before creating an account', async () => {
     const h = createHarness({ fullName: '   ' });
     await h.register();
 
-    expect(h.scope.createUserWithEmailAndPassword).toHaveBeenCalledTimes(1);
-    expect(h.scope.setDoc).toHaveBeenCalledTimes(1);
-    expect(alertCalls(h).some(([title]) => title === 'Chúc mừng')).toBe(true);
-    record(outcomes, 'register.required', 'false');
-    record(outcomes, 'register.createUser', 'success');
-    record(outcomes, 'register.setDoc', 'success');
+    expect(h.scope.createUserWithEmailAndPassword).not.toHaveBeenCalled();
+    expect(h.scope.setDoc).not.toHaveBeenCalled();
+    expect(alertCalls(h)[0][1]).toBe('Vui lòng nhập đầy đủ thông tin');
+    expect(h.scope.router.push).not.toHaveBeenCalled();
+    record(outcomes, 'register.required', 'true');
   });
 
   test('covers every outcome in the documented register CFG', () => {
