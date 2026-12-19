@@ -6,7 +6,7 @@ import { useDelivery } from "@/context/DeliveryContext";
 import { useStore } from "@/context/StoreContext";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   Alert,
   Image,
@@ -55,12 +55,19 @@ export default function CheckoutScreen() {
       ]
     );
   };
+  // A ref closes the gap before React can render the disabled button.
+  const submitting = useRef(false);
+  const [placing, setPlacing] = useState(false);
   const handlePlaceOrder = async () => {
     if (!user) {
       Alert.alert("Thông báo", "Bạn cần đăng nhập để đặt hàng");
       return;
     }
 
+    if (submitting.current) return;
+    submitting.current = true;
+    setPlacing(true);
+    let saved = false;
     try {
       // ✅ tạo document mới trong Firestore
       const orderRef = await addDoc(collection(db, "Orders"), {
@@ -83,6 +90,7 @@ export default function CheckoutScreen() {
         createdAt: serverTimestamp(),
       });
 
+      saved = true;
       clearCart(); //clear giỏ sau khi đặt
 
       //chuyển sang activity, truyền id đơn hàng
@@ -92,6 +100,12 @@ export default function CheckoutScreen() {
       });
     } catch (err) {
       console.error(err);
+      if (saved) {
+        Alert.alert("Đã lưu đơn", "Vui lòng kiểm tra mục Hoạt động.");
+        return;
+      }
+      submitting.current = false;
+      setPlacing(false);
       Alert.alert("Lỗi", "Không thể tạo đơn hàng, vui lòng thử lại");
     }
   };
@@ -234,7 +248,7 @@ export default function CheckoutScreen() {
 
       {/* Footer */}
       <View style={styles.footer}>
-          <TouchableOpacity testID="checkout-place-order" style={styles.orderButton} onPress={handlePlaceOrder}>
+          <TouchableOpacity testID="checkout-place-order" style={styles.orderButton} disabled={placing} onPress={handlePlaceOrder}>
           <Text style={styles.orderText}>
             ĐẶT HÀNG ({finalPrice.toLocaleString("vi-VN")} ₫)
           </Text>
