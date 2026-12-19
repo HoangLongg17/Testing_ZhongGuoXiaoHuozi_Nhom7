@@ -2,7 +2,12 @@
 rules_version = '2';
 service cloud.firestore {
  match /databases/{database}/documents {
-  match /Users/{uid} { allow read, write: if request.auth != null && request.auth.uid == uid; }
+  match /Users/{uid} {
+   function owner() { return request.auth != null && request.auth.uid == uid; }
+   allow read, create, delete: if owner();
+   // Test fixture only: reject the next balance update to verify atomicity.
+   allow update: if owner() && resource.data.get('qaBlockCredit', false) == false;
+  }
   match /Orders/{id} {
    allow create: if request.auth != null && request.resource.data.userId == request.auth.uid;
    allow read, update, delete: if request.auth != null && resource.data.userId == request.auth.uid;

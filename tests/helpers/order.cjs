@@ -6,9 +6,9 @@ const ts = require('../../app/node_modules/typescript');
 const app = path.resolve(__dirname, '../../app');
 const out = path.join(app, 'outputs/order/handlers');
 const specs = {
-  handlePlaceOrder: ['checkout.tsx', 'user, Alert, addDoc, collection, db, cart, selectedStore, method, time, appliedPromotion, totalPrice, finalPrice, serverTimestamp, clearCart, router, console'],
-  handleConfirm: ['(tabs)/activity.tsx', 'user, updateDoc, doc, db, increment, setOrders'],
-  handleCancel: ['(tabs)/activity.tsx', 'updateDoc, doc, db, setOrders'],
+  handlePlaceOrder: ['checkout.tsx', 'user, Alert, addDoc, collection, db, cart, selectedStore, method, time, appliedPromotion, totalPrice, finalPrice, serverTimestamp, clearCart, router, console, submitting = { current: false }, setPlacing = () => {}'],
+  handleConfirm: ['(tabs)/activity.tsx', 'user, runTransaction, doc, db, increment, setOrders'],
+  handleCancel: ['(tabs)/activity.tsx', 'user, runTransaction, doc, db, setOrders'],
 };
 function handler(name) {
   const [relative, bindings] = specs[name];

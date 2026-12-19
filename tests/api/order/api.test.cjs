@@ -40,6 +40,7 @@ const {
   query,
   where,
   updateDoc,
+  runTransaction,
   serverTimestamp,
   increment,
   terminate,
@@ -94,7 +95,7 @@ async function fixture(t, { discount = 0, total = 45000 } = {}) {
     doc,
     collection,
     addDoc,
-    updateDoc,
+    runTransaction,
     serverTimestamp,
     increment,
     cart,
@@ -270,4 +271,31 @@ test('API-REWARD-02 | FR-11 risk | concurrent confirmation of same order credits
     { drips: data.expectedDrips, totalSpent: data.expectedSpent },
     'Concurrent confirmations must credit the same order only once',
   );
+});
+
+test('API-ORDER-03 | BUG-05 | two rapid submissions create exactly one Firestore order', async t => {
+  const f = await fixture(t);
+  const place = makePlace(f.env);
+  await Promise.all([place(), place()]);
+  const orders = await getDocsFromServer(query(collection(f.env.db, 'Orders'), where('userId', '==', f.env.user.uid)));
+  t.diagnostic(JSON.stringify({count: orders.size, ids: orders.docs.map(d => d.id)}));
+  assert.deepEqual(f.errors, []);
+  assert.equal(orders.size, 1);
+  assert.equal(orders.docs[0].id, f.orderId);
+  assert.equal(orders.docs[0].data().total, 45000);
+  assert.equal(orders.docs[0].data().status, 'Đang chờ');
+  assert.equal(f.clears, 1);
+});
+
+test('API-REWARD-03 | rejected profile write leaves both documents unchanged', async t => {
+  const f = await fixture(t);
+  const ref = await f.place();
+  await updateDoc(f.profile, {qaBlockCredit: true});
+  await assert.rejects(makeConfirm(f.env)(ref.id, 45000), e => e.code === 'permission-denied');
+  const order = (await getDoc(ref)).data();
+  const profile = (await getDoc(f.profile)).data();
+  t.diagnostic(JSON.stringify({status: order.status, drips: profile.drips, totalSpent: profile.totalSpent}));
+  assert.equal(order.status, 'Đang chờ');
+  assert.equal(profile.drips, 10);
+  assert.equal(profile.totalSpent, 100000);
 });

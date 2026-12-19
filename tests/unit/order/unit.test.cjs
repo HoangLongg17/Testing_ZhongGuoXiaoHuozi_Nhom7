@@ -14,6 +14,7 @@ function fixture({ user = { uid: 'QA_A' }, reject = false, overrides = {} } = {}
   const env = {
     user,
     db: {},
+    runTransaction: require('./transaction.cjs')(calls, balance),
     cart,
     selectedStore: { id: 'S1' },
     method: 'Tại quán',
@@ -36,13 +37,6 @@ function fixture({ user = { uid: 'QA_A' }, reject = false, overrides = {} } = {}
     router: { replace: (r) => calls.routes.push(r) },
     console: { error: (e) => calls.errors.push(String(e)) },
     increment: (n) => ({ increment: n }),
-    updateDoc: async (ref, data) => {
-      calls.updates.push({ ref, data });
-      if (ref === 'Users/QA_A') {
-        balance.drips += data.drips.increment;
-        balance.totalSpent += data.totalSpent.increment;
-      }
-    },
     setOrders: (fn) => {
       orders = fn(orders);
     },
@@ -127,7 +121,8 @@ test('UT-ORDER-05 | FR-09 | before/after discount stored separately', async () =
 });
 test('UT-REWARD-01 | FR-10/11 | C-P1 receive and credit pre-discount total', async () => {
   const f = fixture();
-  await makeConfirm(f.env)('O1', 65000);
+  f.env.runTransaction.order.totalBeforeDiscount = 65000;
+  await makeConfirm(f.env)('O1');
   assert.deepEqual(f.calls.updates, [
     { ref: 'Orders/O1', data: { status: 'Đã nhận hàng' } },
     { ref: 'Users/QA_A', data: { totalSpent: { increment: 65000 }, drips: { increment: 6 } } },
@@ -141,9 +136,9 @@ test('UT-REWARD-01 | FR-10/11 | C-P1 receive and credit pre-discount total', asy
 test('UT-ACTIVITY-01 | white-box C-P2 direct handler without user skips Users write', async () => {
   const f = fixture({ user: null });
   await makeConfirm(f.env)('O1', 45000);
-  assert.deepEqual(f.calls.updates, [{ ref: 'Orders/O1', data: { status: 'Đã nhận hàng' } }]);
+  assert.deepEqual(f.calls.updates, []);
   assert.deepEqual(f.balance, { drips: 10, totalSpent: 100000 });
-  assert.equal(f.orders()[0].status, 'Đã nhận hàng');
+  assert.equal(f.orders()[0].status, 'Đang chờ');
 });
 test('UT-ACTIVITY-02 | FR-10/11 | cancel updates target status only, no reward', async () => {
   const f = fixture();
@@ -177,11 +172,7 @@ test('UT-ORDER-06 | FR-09 | absent promotion is saved as null', async () => {
 
 test('UT-ACTIVITY-03 | FR-10/11 | failed Orders update must not credit user', async () => {
   const f = fixture();
-  f.env.updateDoc = async (ref, data) => {
-    f.calls.updates.push({ ref, data });
-    if (ref === 'Orders/O1') throw Error('QA_ORDER_WRITE_REJECTED');
-    assert.fail('Users update must not be attempted after Orders rejection');
-  };
+  f.env.runTransaction.rejectRef = 'Orders/O1';
   await assert.rejects(() => makeConfirm(f.env)('O1', 45000), /QA_ORDER_WRITE_REJECTED/);
   assert.deepEqual(f.calls.updates, [{ ref: 'Orders/O1', data: { status: 'Đã nhận hàng' } }]);
   assert.deepEqual(f.balance, { drips: 10, totalSpent: 100000 });
@@ -191,19 +182,15 @@ test('UT-ACTIVITY-03 | FR-10/11 | failed Orders update must not credit user', as
 test('UT-REWARD-02 | FR-10/11 risk | failed Users write must not leave received order uncredited', async () => {
   const f = fixture();
   // Model persisted Orders independently of UI state; simulate a definite rejection before Users commit.
-  const persisted = { status: 'Đang chờ' };
-  f.env.updateDoc = async (ref, data) => {
-    f.calls.updates.push({ ref, data });
-    if (ref === 'Orders/O1') Object.assign(persisted, data);
-    else if (ref === 'Users/QA_A') throw Error('QA_USERS_WRITE_REJECTED');
-    else assert.fail('Unexpected document ' + ref);
-  };
+  const persisted = f.env.runTransaction.order;
+  f.env.runTransaction.rejectRef = 'Users/QA_A';
   let rejection;
   try {
     await makeConfirm(f.env)('O1', 45000);
   } catch (e) {
     rejection = e;
   }
+  assert.match(rejection?.message ?? '', /QA_USERS_WRITE_REJECTED/);
   console.info(
     JSON.stringify({
       persisted,
@@ -250,4 +237,46 @@ test('UT-REWARD-03 | FR-11 risk | repeating same handler must not double-credit'
     { drips: 14, totalSpent: 145000 },
     'Same order must not be credited twice',
   );
+});
+
+test('UT-ORDER-07 | BUG-05 | two rapid taps submit one checkout only', async () => {
+  const f = fixture();
+  const place = makePlace(f.env);
+  await Promise.all([place(), place()]);
+  assert.equal(f.calls.adds.length, 1);
+  assert.equal(f.calls.clears, 1);
+  assert.equal(f.calls.routes.length, 1);
+});
+
+test('UT-ORDER-08 | FR-09 | allow another attempt after a rejected write', async () => {
+  const f = fixture();
+  const write = f.env.addDoc;
+  let attempts = 0;
+  f.env.addDoc = async (...args) => {
+    if (++attempts === 1) throw Error('QA_REJECT_ONCE');
+    return write(...args);
+  };
+  const place = makePlace(f.env);
+  await place();
+  assert.equal(f.calls.clears, 0);
+  await place();
+  assert.equal(attempts, 2);
+  assert.equal(f.calls.clears, 1);
+  assert.equal(f.calls.routes.length, 1);
+});
+
+test('UT-ACTIVITY-04 | a received order cannot be cancelled by a stale screen', async () => {
+  const f = fixture();
+  f.env.runTransaction.order.status = 'Đã nhận hàng';
+  await makeCancel(f.env)('O1');
+  assert.deepEqual(f.calls.updates, []);
+  assert.equal(f.orders()[0].status, 'Đã nhận hàng');
+});
+
+test('UT-ACTIVITY-05 | reject actions on another user’s order', async () => {
+  const f = fixture();
+  f.env.runTransaction.order.userId = 'QA_B';
+  await assert.rejects(makeCancel(f.env)('O1'), /Order unavailable/);
+  await assert.rejects(makeConfirm(f.env)('O1'), /Order unavailable/);
+  assert.deepEqual(f.calls.updates, []);
 });

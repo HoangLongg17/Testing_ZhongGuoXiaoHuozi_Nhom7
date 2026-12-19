@@ -13,6 +13,7 @@ function fixture(user = { uid: 'QA_A' }, reject = false) {
   const env = {
     user,
     db: {},
+    runTransaction: require('./transaction.cjs')(calls, balance),
     cart,
     selectedStore: { id: 'S1' },
     method: 'Tại quán',
@@ -36,13 +37,6 @@ function fixture(user = { uid: 'QA_A' }, reject = false) {
     router: { replace: (r) => calls.routes.push(r) },
     console: { error: (e) => calls.errors.push(String(e)) },
     increment: (n) => ({ increment: n }),
-    updateDoc: async (ref, data) => {
-      calls.updates.push({ ref, data });
-      if (ref === 'Users/QA_A') {
-        balance.drips += data.drips.increment;
-        balance.totalSpent += data.totalSpent.increment;
-      }
-    },
     setOrders: (fn) => {
       orders = fn(orders);
     },
@@ -86,7 +80,8 @@ test('P-P3 | addDoc rejected: alert, retain cart, no navigate', async () => {
 });
 test('C-P1 | user present: receive, increment before-discount total', async () => {
   const f = fixture();
-  await makeConfirm(f.env)('O1', 65000);
+  f.env.runTransaction.order.totalBeforeDiscount = 65000;
+  await makeConfirm(f.env)('O1');
   assert.deepEqual(f.calls.updates, [
     { ref: 'Orders/O1', data: { status: 'Đã nhận hàng' } },
     { ref: 'Users/QA_A', data: { totalSpent: { increment: 65000 }, drips: { increment: 6 } } },
@@ -100,10 +95,10 @@ test('C-P1 | user present: receive, increment before-discount total', async () =
 test('C-P2 | user null: direct function, skip Users update (not guest UI)', async () => {
   const f = fixture(null);
   await makeConfirm(f.env)('O1', 45000);
-  assert.deepEqual(f.calls.updates, [{ ref: 'Orders/O1', data: { status: 'Đã nhận hàng' } }]);
+  assert.deepEqual(f.calls.updates, []);
   assert.deepEqual(f.balance(), { drips: 10, totalSpent: 100000 });
   assert.deepEqual(f.orders(), [
-    { id: 'O1', status: 'Đã nhận hàng' },
+    { id: 'O1', status: 'Đang chờ' },
     { id: 'O2', status: 'Đang chờ' },
   ]);
 });
@@ -135,4 +130,44 @@ test('WB-EXTRA | store and time default to null in the write payload', async () 
   await place();
   expect(writes).toHaveLength(1);
   expect(writes[0]).toMatchObject({ ref: 'Orders', data: { store: null, time: null } });
+});
+
+test('WB-P4 | a second press during submission is ignored', async () => {
+  const f = fixture();
+  const submit = makePlace(f.env);
+  await Promise.all([submit(), submit()]);
+  assert.equal(f.calls.adds.length, 1);
+  assert.equal(f.calls.routes.length, 1);
+});
+
+test('WB-P5 | navigation failure after saving must not reopen submission', async () => {
+  const f = fixture();
+  f.env.router.replace = () => { throw Error('Navigation failed'); };
+  const submit = makePlace(f.env);
+  await submit();
+  await submit();
+  assert.equal(f.calls.adds.length, 1);
+  assert.equal(f.calls.alerts[0][0], 'Đã lưu đơn');
+});
+
+test('WB-C3 | cancelled order is not rewarded', async () => {
+  const f = fixture();
+  f.env.runTransaction.order.status = 'Đã hủy';
+  await makeConfirm(f.env)('O1');
+  assert.deepEqual(f.calls.updates, []);
+  assert.equal(f.orders()[0].status, 'Đã hủy');
+});
+
+test('WB-C4 | reject an order that belongs to another user', async () => {
+  const f = fixture();
+  f.env.runTransaction.order.userId = 'QA_B';
+  await assert.rejects(makeConfirm(f.env)('O1'), /Order unavailable/);
+  assert.deepEqual(f.calls.updates, []);
+});
+
+test('WB-C5 | reject a negative fallback amount before writing', async () => {
+  const f = fixture();
+  Object.assign(f.env.runTransaction.order, { totalBeforeDiscount: null, total: -1 });
+  await assert.rejects(makeConfirm(f.env)('O1'), /Invalid order total/);
+  assert.deepEqual(f.calls.updates, []);
 });
