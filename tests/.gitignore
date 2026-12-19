@@ -1,0 +1,7 @@
+node_modules/
+coverage/
+generated/
+reports/
+*.log
+.firebase/
+.env*

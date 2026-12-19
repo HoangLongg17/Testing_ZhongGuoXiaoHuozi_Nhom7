@@ -1,0 +1,32 @@
+{
+  "ref": "94d8c5a4613e1493ca1e83bb74630e6cbd98aa43",
+  "functions": {
+    "handlePlaceOrder": {
+      "file": "app/checkout.tsx",
+      "blob": "b9b8e02d7840bbfb216fc086d755879a384a04de",
+      "lines": [
+        58,
+        97
+      ],
+      "sha256": "98c2e09b330a49a3350322a6f98899594484cd7bfc5d8a73680c32b1ed652f62"
+    },
+    "handleConfirm": {
+      "file": "app/(tabs)/activity.tsx",
+      "blob": "5e02a7c675d6c0fdffdb74bce7e61ce10f3e8646",
+      "lines": [
+        56,
+        73
+      ],
+      "sha256": "8a2e243af75a6040a60f4057f30f0024b2104cf5b1a4adad984bc1e8f68e6946"
+    },
+    "handleCancel": {
+      "file": "app/(tabs)/activity.tsx",
+      "blob": "5e02a7c675d6c0fdffdb74bce7e61ce10f3e8646",
+      "lines": [
+        51,
+        54
+      ],
+      "sha256": "febd3301610fa252ae151d68b1952a0dc9db0b85568964d9307f320d31cdabbc"
+    }
+  }
+}
