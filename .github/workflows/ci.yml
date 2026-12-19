@@ -53,3 +53,45 @@ jobs:
           path: docs/step7/playwright-report/
           if-no-files-found: warn
           retention-days: 14
+
+  step7-order:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install dependencies
+        id: install
+        run: npm ci --ignore-scripts --prefix app --no-fund --no-audit
+      - name: White Box - Jest and Istanbul
+        run: node tests/order.cjs whitebox 2>&1 | tee whitebox.log
+      - name: Unit - Jest
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: node tests/order.cjs unit 2>&1 | tee unit.log
+      - name: Integration - Firebase Emulator
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: node tests/order.cjs api 2>&1 | tee api.log
+      - name: Save test logs and coverage
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: order-reward-reports
+          path: |
+            whitebox.log
+            unit.log
+            api.log
+            app/outputs/order/whitebox/
+            app/outputs/order/unit/
+          if-no-files-found: warn
+          retention-days: 14
