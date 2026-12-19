@@ -1,8 +1,8 @@
 const { test } = require('@jest/globals');
 const assert = require('node:assert/strict');
-const makePlace = require('@handlers/handlePlaceOrder');
-const makeConfirm = require('@handlers/handleConfirm');
-const makeCancel = require('@handlers/handleCancel');
+const makePlace = require('../../helpers/order.cjs')('handlePlaceOrder');
+const makeConfirm = require('../../helpers/order.cjs')('handleConfirm');
+const makeCancel = require('../../helpers/order.cjs')('handleCancel');
 function fixture({ user = { uid: 'QA_A' }, reject = false, overrides = {} } = {}) {
   const calls = { alerts: [], adds: [], updates: [], routes: [], errors: [], clears: 0 };
   let orders = [

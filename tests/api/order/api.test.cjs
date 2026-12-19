@@ -1,15 +1,33 @@
-const data = require('../../helpers/order/data.cjs');
+const fs = require('node:fs');
+const path = require('node:path');
+const [header, row, ...others] = fs
+  .readFileSync(path.join(__dirname, '../../data/order/rewards.csv'), 'utf8')
+  .trim()
+  .split(/\r?\n/);
+const vals = row.split(',').map(Number);
+if (
+  header !== 'order,beforeDrips,beforeSpent,expectedDrips,expectedSpent' ||
+  others.length ||
+  vals.length !== 5 ||
+  !vals.every(Number.isSafeInteger)
+)
+  throw Error('Invalid rewards.csv');
+const data = Object.fromEntries(
+  header.split(',').map((name, i) => [name, vals[i]]),
+);
+
+const fromApp = require('node:module').createRequire(path.resolve(__dirname, '../../../app/package.json'));
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { randomUUID } = require('node:crypto');
-const { initializeApp, deleteApp } = require('firebase/app');
+const { initializeApp, deleteApp } = fromApp('firebase/app');
 const {
   getAuth,
   connectAuthEmulator,
   createUserWithEmailAndPassword,
   signOut,
   signInWithEmailAndPassword,
-} = require('firebase/auth');
+} = fromApp('firebase/auth');
 const {
   getFirestore,
   connectFirestoreEmulator,
@@ -25,19 +43,18 @@ const {
   serverTimestamp,
   increment,
   terminate,
-} = require('firebase/firestore');
-const {
-  makePlace,
-  makeConfirm,
-  makeCancel,
-} = require('../../helpers/order/load-handlers.cjs');
+} = fromApp('firebase/firestore');
+const handler = require('../../helpers/order.cjs');
+const makePlace = handler('handlePlaceOrder');
+const makeConfirm = handler('handleConfirm');
+const makeCancel = handler('handleCancel');
 const projectId = 'demo-teliet-huy-auto';
 if (
   process.env.FIRESTORE_EMULATOR_HOST !== '127.0.0.1:18080' ||
   process.env.FIREBASE_AUTH_EMULATOR_HOST !== '127.0.0.1:19099'
 )
   throw Error(
-    'Run via npm run test:api only. Refusing any other Firebase environment.',
+    'Run via node tests/order.cjs api only. Refusing any other Firebase environment.',
   );
 async function fixture(t, { discount = 0, total = 45000 } = {}) {
   const tag = randomUUID();

@@ -1,7 +1,7 @@
 const { test } = require('@jest/globals');
 const assert = require('node:assert/strict');
-const makePlace = require('@handlers/handlePlaceOrder');
-const makeConfirm = require('@handlers/handleConfirm');
+const makePlace = require('../../helpers/order.cjs')('handlePlaceOrder');
+const makeConfirm = require('../../helpers/order.cjs')('handleConfirm');
 function fixture(user = { uid: 'QA_A' }, reject = false) {
   const calls = { alerts: [], adds: [], updates: [], routes: [], errors: [], clears: 0 };
   let orders = [
@@ -106,4 +106,33 @@ test('C-P2 | user null: direct function, skip Users update (not guest UI)', asyn
     { id: 'O1', status: 'Đã nhận hàng' },
     { id: 'O2', status: 'Đang chờ' },
   ]);
+});
+
+
+test('WB-EXTRA | store and time default to null in the write payload', async () => {
+  const writes = [];
+  const stop = () => {
+    throw Error('Simulated rejection after recording payload');
+  };
+  const place = makePlace({
+    user: { uid: 'QA_A' },
+    cart: [{ id: 'P1', name: 'Latte', size: 'L', quantity: 1, unitPrice: 45000 }],
+    selectedStore: undefined,
+    time: undefined,
+    method: 'Mang về',
+    totalPrice: 45000,
+    finalPrice: 45000,
+    appliedPromotion: null,
+    collection: (_, name) => name,
+    serverTimestamp: () => 'mock',
+    addDoc: async (ref, data) => {
+      writes.push({ ref, data });
+      stop();
+    },
+    console: { error: () => {} },
+    Alert: { alert: () => {} },
+  });
+  await place();
+  expect(writes).toHaveLength(1);
+  expect(writes[0]).toMatchObject({ ref: 'Orders', data: { store: null, time: null } });
 });
