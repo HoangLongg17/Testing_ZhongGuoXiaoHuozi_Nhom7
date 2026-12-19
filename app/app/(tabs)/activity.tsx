@@ -1,9 +1,9 @@
 import { db } from "@/config/firebaseConfig";
 import { useAuth } from "@/context/AuthContext";
 import { useRouter } from "expo-router";
-import { collection, doc, getDocs, increment, onSnapshot, query, updateDoc, where } from "firebase/firestore";
+import { collection, doc, getDocs, increment, onSnapshot, query, runTransaction, where } from "firebase/firestore";
 import React, { useEffect, useState } from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Alert, StyleSheet, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 interface Order {
   id: string;
@@ -49,28 +49,40 @@ export default function ActivityScreen() {
     }, 
     [user]);
   const handleCancel = async (id: string) => {
-    await updateDoc(doc(db, "Orders", id), { status: "Đã hủy" });
-    setOrders(prev => prev.map(o => (o.id === id ? { ...o, status: "Đã hủy" } : o)));
+    if (!user) return;
+    const ref = doc(db, "Orders", id);
+    const status = await runTransaction(db, async tx => {
+      const order = (await tx.get(ref)).data();
+      if (!order || order.userId !== user.uid) throw Error("Order unavailable");
+      if (order.status !== "Đang chờ") return order.status;
+      tx.update(ref, { status: "Đã hủy" });
+      return "Đã hủy";
+    });
+    setOrders(prev => prev.map(o => o.id === id ? { ...o, status } : o));
   };
 
-  const handleConfirm = async (id: string, totalBeforeDiscount: number) => {
-    // ✅ cập nhật trạng thái đơn hàng
-    await updateDoc(doc(db, "Orders", id), { status: "Đã nhận hàng" });
-
-    // ✅ tính điểm Drips
-    const drips = Math.floor(totalBeforeDiscount / 10000);
-
-    // ✅ cộng dồn vào hồ sơ user
-    if (user) {
-      const userRef = doc(db, "Users", user.uid);
-      await updateDoc(userRef, {
-        totalSpent: increment(totalBeforeDiscount),
-        drips: increment(drips),
+  const handleConfirm = async (id: string) => {
+    if (!user) return;
+    const ref = doc(db, "Orders", id);
+    const userRef = doc(db, "Users", user.uid);
+    // Firestore retries when a competing confirmation or cancellation commits.
+    const status = await runTransaction(db, async tx => {
+      const order = (await tx.get(ref)).data();
+      if (!order || order.userId !== user.uid) throw Error("Order unavailable");
+      if (order.status !== "Đang chờ") return order.status;
+      const amount = order.totalBeforeDiscount ?? order.total;
+      if (!Number.isSafeInteger(amount) || amount < 0) throw Error("Invalid order total");
+      tx.update(ref, { status: "Đã nhận hàng" });
+      tx.update(userRef, {
+        totalSpent: increment(amount),
+        drips: increment(Math.floor(amount / 10000)),
       });
-    }
-
-    setOrders(prev => prev.map(o => (o.id === id ? { ...o, status: "Đã nhận hàng" } : o)));
+      return "Đã nhận hàng";
+    });
+    setOrders(prev => prev.map(o => o.id === id ? { ...o, status } : o));
   };
+
+  const showOrderError = () => Alert.alert("Lỗi", "Không thể cập nhật đơn hàng. Vui lòng thử lại.");
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -128,13 +140,13 @@ export default function ActivityScreen() {
                       <View style={styles.actions}>
                         <TouchableOpacity
                           style={[styles.actionBtn, { backgroundColor: "#B22222" }]}
-                          onPress={() => handleCancel(order.id)}
+                          onPress={() => handleCancel(order.id).catch(showOrderError)}
                         >
                           <Text style={styles.actionText}>Hủy đơn</Text>
                         </TouchableOpacity>
                         <TouchableOpacity
                           style={[styles.actionBtn, { backgroundColor: "#228B22" }]}
-                          onPress={() => handleConfirm(order.id, order.totalBeforeDiscount ?? order.total)}
+                          onPress={() => handleConfirm(order.id).catch(showOrderError)}
                         >
                           <Text style={styles.actionText}>Đã nhận hàng</Text>
                         </TouchableOpacity>
