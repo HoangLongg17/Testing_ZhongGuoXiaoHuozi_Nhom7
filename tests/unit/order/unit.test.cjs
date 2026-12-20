@@ -52,8 +52,10 @@ test('UT-ORDER-01 | FR-09 | P-P1 guest is blocked', async () => {
   assert.equal(f.calls.clears, 0);
   assert.equal(f.calls.routes.length, 0);
 });
-test('UT-ORDER-02 | FR-09 | P-P2 successful order has required fields', async () => {
-  const f = fixture();
+
+// FR-09: both supported methods must survive the write to Orders (TC-ORDER-02/04).
+test.each(['Tại quán', 'Mang về'])('UT-ORDER-02 | FR-09 | P-P2 required fields: %s', async (method) => {
+  const f = fixture({ overrides: { method } });
   await makePlace(f.env)();
   assert.equal(f.calls.adds.length, 1);
   assert.deepEqual(f.calls.adds[0], {
@@ -62,7 +64,7 @@ test('UT-ORDER-02 | FR-09 | P-P2 successful order has required fields', async ()
       userId: 'QA_A',
       items: [{ id: 'P1', name: 'Latte', size: 'L', qty: 1, price: 45000 }],
       store: { id: 'S1' },
-      method: 'Tại quán',
+      method,
       time: '2026-12-13T13:05:00.000Z',
       promotion: null,
       totalBeforeDiscount: 45000,
@@ -119,20 +121,57 @@ test('UT-ORDER-05 | FR-09 | before/after discount stored separately', async () =
   assert.equal(o.totalBeforeDiscount, 65000);
   assert.equal(o.total, 55000);
 });
-test('UT-REWARD-01 | FR-10/11 | C-P1 receive and credit pre-discount total', async () => {
+
+// FR-11, SRS 8.3. BVA step = 1 VND. The 65000/55000 row matches TC-REWARD-03.
+// Zero, malformed and missing amounts check handler behavior beyond the SRS.
+// Expected DRIPS are literal examples, not calculated with the production formula.
+test.each([
+  { label: 'EP 65000 before / 55000 paid', before: 65000, paid: 55000, points: 6 },
+  { label: 'EP 5000', before: 5000, paid: 5000, points: 0 },
+  { label: 'EP 45000', before: 45000, paid: 45000, points: 4 },
+  { label: 'BVA -1', before: -1, paid: 0, invalid: true },
+  { label: 'BVA 0', before: 0, paid: 0, points: 0 },
+  { label: 'BVA 1', before: 1, paid: 1, points: 0 },
+  { label: 'BVA below 10000', before: 9999, paid: 9999, points: 0 },
+  { label: 'BVA at 10000', before: 10000, paid: 9000, points: 1 },
+  { label: 'BVA above 10000', before: 10001, paid: 9001, points: 1 },
+  { label: 'BVA below 20000', before: 19999, paid: 19999, points: 1 },
+  { label: 'BVA at 20000', before: 20000, paid: 19000, points: 2 },
+  { label: 'BVA above 20000', before: 20001, paid: 19001, points: 2 },
+  { label: 'EP fractional VND', before: 10000.5, paid: 10000, invalid: true },
+  { label: 'fallback without pre-discount total', paid: 10000, points: 1 },
+])('UT-REWARD-01 | FR-10/11 | $label', async ({ before, paid, points, invalid }) => {
   const f = fixture();
-  f.env.runTransaction.order.totalBeforeDiscount = 65000;
-  await makeConfirm(f.env)('O1');
+  const order = f.env.runTransaction.order;
+  order.total = paid;
+  if (before === undefined) delete order.totalBeforeDiscount;
+  else order.totalBeforeDiscount = before;
+
+  const confirmation = makeConfirm(f.env)('O1');
+  if (invalid) {
+    await assert.rejects(confirmation, /Invalid order total/);
+    assert.deepEqual(f.calls.updates, []);
+    assert.equal(order.status, 'Đang chờ');
+    assert.equal(f.orders()[0].status, 'Đang chờ');
+    assert.deepEqual(f.balance, { drips: 10, totalSpent: 100000 });
+    return;
+  }
+
+  // C-P1: receive the order and credit its pre-discount total.
+  await confirmation;
+  const amount = before ?? paid;
+  assert.equal(order.status, 'Đã nhận hàng');
   assert.deepEqual(f.calls.updates, [
     { ref: 'Orders/O1', data: { status: 'Đã nhận hàng' } },
-    { ref: 'Users/QA_A', data: { totalSpent: { increment: 65000 }, drips: { increment: 6 } } },
+    { ref: 'Users/QA_A', data: { totalSpent: { increment: amount }, drips: { increment: points } } },
   ]);
-  assert.deepEqual(f.balance, { drips: 16, totalSpent: 165000 });
+  assert.deepEqual(f.balance, { drips: 10 + points, totalSpent: 100000 + amount });
   assert.deepEqual(f.orders(), [
     { id: 'O1', status: 'Đã nhận hàng' },
     { id: 'O2', status: 'Đang chờ' },
   ]);
 });
+
 test('UT-ACTIVITY-01 | white-box C-P2 direct handler without user skips Users write', async () => {
   const f = fixture({ user: null });
   await makeConfirm(f.env)('O1', 45000);
@@ -265,12 +304,21 @@ test('UT-ORDER-08 | FR-09 | allow another attempt after a rejected write', async
   assert.equal(f.calls.routes.length, 1);
 });
 
-test('UT-ACTIVITY-04 | a received order cannot be cancelled by a stale screen', async () => {
+// FR-10/11: stale UI still shows pending. Neither action may change a terminal order.
+test.each([
+  ['Đã nhận hàng', 'cancel', makeCancel],
+  ['Đã nhận hàng', 'confirm', makeConfirm],
+  ['Đã hủy', 'cancel', makeCancel],
+  ['Đã hủy', 'confirm', makeConfirm],
+])('UT-ACTIVITY-04 | FR-10/11 | %s blocks stale %s', async (status, _, makeAction) => {
   const f = fixture();
-  f.env.runTransaction.order.status = 'Đã nhận hàng';
-  await makeCancel(f.env)('O1');
+  const order = f.env.runTransaction.order;
+  order.status = status;
+  await makeAction(f.env)('O1');
   assert.deepEqual(f.calls.updates, []);
-  assert.equal(f.orders()[0].status, 'Đã nhận hàng');
+  assert.equal(order.status, status);
+  assert.equal(f.orders()[0].status, status);
+  assert.deepEqual(f.balance, { drips: 10, totalSpent: 100000 });
 });
 
 test('UT-ACTIVITY-05 | reject actions on another user’s order', async () => {
