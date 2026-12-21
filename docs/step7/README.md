@@ -1,8 +1,4 @@
-# Bước 7 — tự động hóa và hồi quy (phần Nguyễn Lương Hoàng Long)
-
-Phạm vi của Long là đăng nhập, đăng ký, chặn khách chưa đăng nhập đặt hàng,
-và kiểm tra dữ liệu đăng ký trước khi gọi Firebase Auth/Firestore.
-
+# tự động hóa và hồi quy-Nguyễn Lương Hoàng Long
 ## Kiểm thử đơn vị bằng Jest
 
 - Mã: `tests/unit/whitebox-auth-paths.test.js`
