@@ -84,7 +84,7 @@ Kiểm thử trên ứng dụng Android, tập trung vào 5 chức năng đượ
 | Hạng mục | Công cụ theo Phiếu đăng ký | Mục đích |
 |---|---|---|
 | Unit Test | Jest + jest-expo | Kiểm thử logic kiểm tra dữ liệu, giỏ hàng, tính tổng tiền và DRIPS. |
-| UI Test | Maestro | Tự động hóa thao tác giao diện Android cho các luồng đã chọn. |
+| UI Test | PlayWright | Tự động hóa thao tác giao diện Android cho các luồng đã chọn. |
 | API/Integration | Firebase Emulator Suite | Kiểm thử tích hợp Firebase Authentication và Firestore trong môi trường thử nghiệm. |
 | CI | GitHub Actions | Tự động chạy các bước kiểm thử phù hợp khi có cập nhật mã nguồn. |
 | Quản lý lỗi | GitHub Issues | Ghi nhận mô tả lỗi, bước tái hiện, kết quả mong đợi/thực tế, mức độ và trạng thái xử lý. |
@@ -103,8 +103,7 @@ Các công cụ trên là công cụ **dự kiến** theo Phiếu đăng ký; nh
 | Tổng tiền trước khuyến mãi | 9.999, 10.000, 10.001; 19.999, 20.000, 20.001 VNĐ | Kiểm tra ranh giới công thức DRIPS |
 | Đơn hàng/trạng thái | Đang chờ, Đã nhận hàng, Đã hủy | Kiểm tra chuyển trạng thái và điều kiện cộng điểm |
 
-SRS không quy định giới hạn chiều dài mật khẩu hoặc mọi ràng buộc số học khác; nhóm không tự xem các giới hạn chưa được đặc tả là tiêu chí chính thức.
-
+SRS không quy định giới hạn chiều dài mật khẩu hoặc mọi ràng buộc số học khác.
 ## 4. Tiêu chí đầu vào và đầu ra
 
 ### 4.1. Tiêu chí đầu vào (Entry Criteria)
@@ -179,7 +178,7 @@ Tất cả thành viên cùng tham gia review ca kiểm thử, chạy Regression
 
 | Phiên bản | Ngày | Nội dung |
 |---|---|---|
-| 0.1 | 03/11/2026 | Kế hoạch kiểm thử nháp |
+| 0.2 | 21/12/2026 | Kế hoạch kiểm thử |
 
 ## Cấu trúc repo và cách chạy White Box
 
