@@ -7,6 +7,8 @@ export type ProductLike = {
 
 export type PromotionLike = {
   IsActive?: boolean;
+  ExpiryDate?: string;
+  expiryDate?: string;
 };
 
 export type StoreLike = {
@@ -18,11 +20,10 @@ export function filterProducts<T extends ProductLike>(
   selectedCategory: string,
   search: string,
 ): T[] {
-  const normalizedSearch = search.toLowerCase();
   return products.filter(
     (product) =>
       product.Category === selectedCategory &&
-      (product.Name?.toLowerCase().includes(normalizedSearch) ?? false),
+      (product.Name?.includes(search) ?? false),
   );
 }
 
@@ -63,8 +64,34 @@ export function isBestSeller(product: ProductLike) {
   return product.IsBestSeller === true;
 }
 
-export function filterActivePromotions<T extends PromotionLike>(promotions: T[]) {
-  return promotions.filter((promotion) => promotion.IsActive === true);
+export function filterActivePromotions<T extends PromotionLike>(
+  promotions: T[],
+  now = new Date(),
+) {
+  return promotions.filter((promotion) => {
+    if (promotion.IsActive !== true) return false;
+
+    const expiryValue = promotion.ExpiryDate ?? promotion.expiryDate;
+    if (!expiryValue) return true;
+
+    let expiry: Date;
+    const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(expiryValue);
+    if (dateOnly) {
+      expiry = new Date(
+        Number(dateOnly[1]),
+        Number(dateOnly[2]) - 1,
+        Number(dateOnly[3]),
+        23,
+        59,
+        59,
+        999,
+      );
+    } else {
+      expiry = new Date(expiryValue);
+    }
+
+    return !Number.isNaN(expiry.getTime()) && expiry.getTime() >= now.getTime();
+  });
 }
 
 export function filterBestSellers<T extends ProductLike>(products: T[]) {

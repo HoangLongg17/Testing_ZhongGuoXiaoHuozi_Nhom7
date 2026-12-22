@@ -1,6 +1,7 @@
 import BottomActionBar from "@/components/BottomActionBar";
 import CategoryList from "@/components/CategoryList";
 import { db } from "@/config/firebaseConfig";
+import { filterProducts } from "@/services/hoangDatDuyDatHandlers";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { collection, getDocs } from "firebase/firestore";
 import React, { useEffect, useState } from "react";
@@ -76,11 +77,7 @@ export default function OrderScreen() {
     return 0;
   };
 
-  const filteredProducts = products.filter(
-    (item) =>
-      item.Category === selectedCategory &&
-      item.Name?.toLowerCase().includes(search.toLowerCase())
-  );
+  const filteredProducts = filterProducts(products, selectedCategory, search);
 
   return (
   <SafeAreaView style={styles.container}>
