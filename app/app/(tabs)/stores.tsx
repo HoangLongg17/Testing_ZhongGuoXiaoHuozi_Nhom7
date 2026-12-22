@@ -15,6 +15,7 @@ import {
     View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import { filterStores } from "../../services/hoangDatDuyDatHandlers";
 
 interface Store {
   id: string;
@@ -44,9 +45,7 @@ export default function StoreListScreen() {
     fetchStores();
   }, []);
 
-  const filteredStores = stores.filter((store) =>
-    store.name.toLowerCase().includes(searchText.toLowerCase())
-  );
+  const filteredStores = filterStores(stores, searchText);
 
   const goBackOrReplace = () => {
     if (returnTo) {

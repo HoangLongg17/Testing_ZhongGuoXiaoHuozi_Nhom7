@@ -18,6 +18,7 @@ import ProductCard from "../../components/ProductCard";
 import PromoCard from "../../components/PromoCard";
 import RewardCard from "../../components/RewardCard";
 import { db } from "../../config/firebaseConfig";
+import { filterActivePromotions, filterBestSellers } from "../../services/hoangDatDuyDatHandlers";
 
 interface Product {
   id: string;
@@ -162,7 +163,7 @@ export default function HomeScreen() {
             showsHorizontalScrollIndicator={false}
             style={{ marginBottom: 16 }}
           >
-            {promotions.map((promo) => (
+            {filterActivePromotions(promotions).map((promo) => (
               <PromoCard
                 key={promo.id}
                 title={promo.Title}
@@ -192,8 +193,7 @@ export default function HomeScreen() {
               Sản Phẩm Bán Chạy
             </Text>
             <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-              {products
-                .filter((p) => p.IsBestSeller)
+              {filterBestSellers(products)
                 .map((item) => (
                   <ProductCard
                     key={item.id}

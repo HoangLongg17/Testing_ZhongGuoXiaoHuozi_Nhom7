@@ -15,6 +15,7 @@ import {
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { db } from "../../config/firebaseConfig";
+import { filterProducts } from "../../services/hoangDatDuyDatHandlers";
 interface Product {
   id: string;
   Name: string;
@@ -47,10 +48,7 @@ export default function CategoryScreen() {
     const fetchProducts = async () => {
       const snap = await getDocs(collection(db, "Products"));
       const all = snap.docs.map(doc => ({ id: doc.id, ...doc.data() })) as Product[];
-      const filtered = all.filter(p =>
-        p.Category === name &&
-        (searchText === "" || p.Name.toLowerCase().includes(searchText.toLowerCase()))
-      );
+      const filtered = filterProducts(all, String(name), searchText);
       setProducts(filtered);
     };
     fetchProducts();
