@@ -51,6 +51,10 @@ describe("Hoàng Đạo Duy Đạt - FR-03/FR-04/FR-08", () => {
       expect(filterProducts(products, "TRÀ SỮA", "sữa").map((product) => product.id))
         .toEqual(["1", "2"]);
     });
+
+    test("query có khoảng trắng hai đầu", () => {
+      expect(filterProducts(products, "CÀ PHÊ", "  Cà phê sữa đá  ")).toEqual([]);
+    });
   });
 
   describe("FR-08 Chọn cửa hàng và phương thức nhận hàng", () => {
