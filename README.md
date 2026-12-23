@@ -10,7 +10,7 @@ Phạm Ngọc Duy - Chi tiết sản phẩm, giỏ hàng và các ngưỡng tíc
 
 # KẾ HOẠCH KIỂM THỬ – TELIET APP
 
-> **Trạng thái** – 80/80 ca thủ công đã chạy. Lần đầu có 70 ca đạt và 10 ca không đạt. Trong 8 lỗi ghi nhận, 6 lỗi đã đóng và 2 lỗi còn mở.  
+> **Trạng thái** – Vòng đầu đã chạy 80/80 ca thủ công, 70 đạt (87,5%), 10 không đạt và 0 bị chặn. Nhóm đã đóng 8/8 lỗi TELIET. Ngày 23/12/2026, cả 3 ca kiểm tra lại trên Web đều đạt.  
 > **Học phần** – COMP1307 – Kiểm thử phần mềm cơ bản  
 > **Nhóm/Lớp** – Nhóm 7 – 2611COMP130702  
 > **Đề tài** – Kiểm thử ứng dụng đặt đồ uống TELIET  
@@ -115,7 +115,7 @@ Nhóm kiểm tra gián tiếp FR-07 qua ưu đãi hiển thị và giá trị đ
 4. Lỗi có mã theo dõi, mức độ nghiêm trọng và người phụ trách. Lỗi chặn hoặc nghiêm trọng đã được xử lý hoặc có quyết định chấp nhận rủi ro.
 5. Báo cáo tổng hợp kết quả thực thi, kiểm thử lại và các rủi ro còn tồn tại.
 
-Đến cuối đợt, nhóm đã chạy 80/80 ca thủ công. Tiêu chí xử lý lỗi nghiêm trọng chưa đạt vì BUG-01 vẫn còn mở và chưa có quyết định chấp nhận rủi ro hiển thị sai giá.
+Nhóm đã thực hiện đủ 80 ca và liên kết từng ca với yêu cầu trong RTM. Phạm vi truy vết còn giới hạn. Nhóm chưa đo thời gian phản hồi (NFR-01) hoặc thử mở rộng dữ liệu (NFR-03). Khả năng tương thích (NFR-04) và khả năng bảo trì (NFR-07) mới được đánh giá một phần. Hai ca liên quan đến tính ổn định, `TC-AUTH-08` và `TC-REG-08`, được tính một lần trong tổng số 80 ca.
 
 ## 5. Rủi ro kiểm thử
 
@@ -170,7 +170,9 @@ Tổng 34,3 giờ công là ước lượng kế hoạch của cả nhóm. Nhậ
 - **Repository mã nguồn ứng dụng** – [Coffee-App_TELIET](https://github.com/HoangLongg17/Coffee-App_TELIET)
 - **Quản lý lỗi** – [GitHub Issues](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/issues?q=is%3Aissue). Nhóm ghi mã ca, điều kiện ban đầu, môi trường, bước tái hiện, kết quả mong đợi, kết quả thực tế, mức độ nghiêm trọng, độ ưu tiên và minh chứng.
 
-Mười ca không đạt liên quan đến **8 lỗi**. Theo bảng Bug Report trong hồ sơ kiểm thử, nhóm đã đóng 6 lỗi. Hai lỗi còn mở là [BUG-01 – giá hiển thị 0 đồng khi thiếu cỡ M](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/issues/15) và [BUG-02 – nút xóa giỏ trên Web không phản hồi](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/issues/16). Nhóm đề nghị tạm hoãn phát hành rộng rãi đến khi sửa và kiểm tra lại `TC-PDET-02`, `TC-CART-08` và `TC-CART-09`.
+Mười ca không đạt trong vòng đầu tương ứng với **8 lỗi TELIET**. Cả 8 lỗi đã đóng. Sau [bản sửa 12ca2b1](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/commit/12ca2b1d2c76cba25d2702e94f28b2ae356f19ae), nhóm kiểm tra lại riêng ba ca trên Web ngày 23/12/2026. Cả ba đều đạt. Cột `Retest` trong trang `Execution` giữ kết quả này riêng với kết quả vòng đầu.
+
+Nhóm đạt tiêu chí xử lý lỗi nghiêm trọng và đề xuất **phát hành có điều kiện trên Android và Web**. Trước khi triển khai rộng rãi, cần chạy hồi quy trên cùng một bản dựng từ chọn món đến nhận hàng và tích điểm, xác nhận lại ưu đãi và tìm kiếm trên Android, đồng thời rà soát các rủi ro còn lại.
 
 ## Lịch sử phiên bản
 
@@ -178,6 +180,7 @@ Mười ca không đạt liên quan đến **8 lỗi**. Theo bảng Bug Report t
 |---|---|---|
 | 0.2 | 21/12/2026 | Kế hoạch kiểm thử |
 | 0.3 | 23/12/2026 | Cập nhật phạm vi, phân công, kết quả thực thi, hồi quy và hướng dẫn chạy kiểm thử của cả nhóm. |
+| 0.4 | 23/12/2026 | Cập nhật kết quả kiểm tra lại trên Web, độ bao phủ nhánh và khuyến nghị phát hành. |
 
 ## Cấu trúc repo và cách chạy kiểm thử
 
@@ -237,7 +240,7 @@ Nếu trình giả lập báo cổng đang dùng, kiểm tra cổng Auth `19099`
 
 ### 4. Kiểm thử tự động và CI
 
-Khi có sự kiện `push` hoặc `pull_request`, [ci.yml](.github/workflows/ci.yml) chạy hai công việc. Kết quả dưới đây thuộc [lượt chạy 51106606736](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/actions/runs/51106606736) tại commit [`d095dc7`](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/commit/d095dc7d5f123874d8db2c3a71bfe258d940d6e5).
+Mỗi lần `push` hoặc mở `pull_request`, [ci.yml](.github/workflows/ci.yml) chạy hai công việc. Bảng dưới ghi kết quả của [lượt chạy 51349673219](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/actions/runs/51349673219) tại [b24e35f](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/commit/b24e35feb36ffd1ce2a638352b6b2d29b687f49e), cùng mốc với báo cáo nhóm.
 
 | Công việc | Bộ kiểm thử | Kết quả | Báo cáo trên máy |
 |---|---|---:|---|
@@ -249,7 +252,7 @@ Khi có sự kiện `push` hoặc `pull_request`, [ci.yml](.github/workflows/ci.
 
 **Bộ Jest chung** gồm 18 lượt xác thực, 11 lượt về trang chủ, tìm kiếm và nhận hàng, 4 lượt về giá, giỏ hàng và DRIPS và 11 lượt hộp trắng đơn hàng. Công việc `step7-order` chạy lại 11 lượt hộp trắng này. Nhóm chỉ tính 11 lượt này một lần khi tổng hợp.
 
-[Bốn phạm vi đo của nhóm](docs/coverage/README.md) bao phủ **75/80 nhánh (93,75%)**. Riêng mô-đun ưu đãi, tìm kiếm và nhận hàng đạt 16/21 nhánh (76,19%), trong đó hàm lọc sản phẩm đạt 3/3 nhánh.
+[Bốn phạm vi đo của nhóm](docs/coverage/README.md) bao phủ **80/85 nhánh (94,12%)**. Riêng mô-đun ưu đãi, tìm kiếm và nhận hàng đạt 16/21 nhánh (76,19%), trong đó hàm lọc sản phẩm đạt 3/3 nhánh.
 
 GitHub Actions lưu các gói `istanbul-whitebox-coverage`, `playwright-auth-report` và `order-reward-reports` trong 14 ngày. Để tải báo cáo, mở lượt chạy và chọn **Artifacts**.
 
@@ -260,7 +263,9 @@ GitHub Actions lưu các gói `istanbul-whitebox-coverage`, `playwright-auth-rep
 | [Đăng ký](docs/step7/README.md) | Tại [`e00b468`](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/commit/e00b4680b36e47c5c4f0c7f4fc485e9098d19459), hệ thống chấp nhận tên toàn khoảng trắng và giữ khoảng trắng thừa ở hai đầu tên. | Chuẩn hóa bằng `trim()` trước khi kiểm tra và lưu. Cả 18 ca Jest xác thực đều đạt. |
 | [Ưu đãi và tìm kiếm](tests/unit/hoangDatDuyDat.test.js) | Tại [`f0e68c6`](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/actions/runs/51104234043), hai kiểm thử về hiệu lực ưu đãi và phân biệt hoa/thường thất bại. Jest chung đạt 42/44. | Tại [`d095dc7`](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/actions/runs/51106606736), cả 11 ca về trang chủ, tìm kiếm và nhận hàng đều đạt. Jest chung đạt 44/44. |
 | [Đặt và xác nhận đơn](tests/api/order/api.test.cjs) | Nhấn liên tiếp có thể tạo trùng đơn hoặc cộng điểm hai lần. | Sau bản sửa [`9779e93`](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/commit/9779e933b8ebe711cbc19d8e349ab047643fcdba), nhóm kiểm tra lại `TC-ORDER-10` và `TC-REWARD-05`. Nhấn hai lần vẫn chỉ tạo một đơn và mỗi đơn chỉ được cộng điểm một lần. |
+| Giá món · [BUG-01](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/issues/15) | Trà vải chỉ có cỡ S và L, nút thêm món hiển thị 0 đ. | `TC-PDET-02` đạt. Khi thiếu cỡ M, ứng dụng chọn cỡ S và hiển thị “THÊM 20.000 đ”. |
+| Xóa giỏ trên Web · [BUG-02](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/issues/16) | Nút xóa giỏ không mở hộp thoại xác nhận. | `TC-CART-08` và `TC-CART-09` đều đạt. Với giỏ có món, Cancel giữ nguyên giỏ và tạm tính. OK xóa hết món và đưa tạm tính về 0 đ. |
 
 Nhật ký `Execution` chưa ghi nhận lần chạy lại `TC-PROMO-03` trên ứng dụng khi trạng thái ưu đãi thay đổi trong lúc trang chủ đang mở. Xem [phạm vi kiểm thử lại của từng bộ](docs/step7/README.md#3-hồi-quy-trước-và-sau-khi-sửa).
 
-Bộ [kiểm thử giá và giỏ hàng](tests/unit/phamNgocDuy.test.js) dùng các hàm mô phỏng. Ca thiếu cỡ M tái hiện BUG-01 bằng cách kiểm tra hàm trả về 0. Kết quả 4/4 của bộ này chưa xác nhận giao diện đã xử lý đúng trường hợp thiếu cỡ M hoặc xóa giỏ trên Web.
+Bốn ca Jest của [bộ kiểm thử giá và giỏ hàng](tests/unit/phamNgocDuy.test.js) chạy trên các hàm mô phỏng. Ca `resolveUnitPrice` giữ kết quả 0 khi thiếu cỡ M để tái hiện lỗi cũ. Kết quả sau sửa của BUG-01 và BUG-02 được xác nhận thủ công trên Web.
