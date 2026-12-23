@@ -10,6 +10,7 @@ import React, { useRef, useState } from "react";
 import {
   Alert,
   Image,
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -39,21 +40,28 @@ export default function CheckoutScreen() {
   const finalPrice = Math.max(totalPrice - discount, 0);
 
   const handleClearCart = () => {
-    Alert.alert(
-      "Xác Nhận",
-      "Bạn có muốn xóa tất cả các mục trong giỏ hàng và hủy giao dịch?",
-      [
-        { text: "Hủy", style: "cancel" },
-        {
-          text: "Xóa",
-          style: "destructive",
-          onPress: () => {
-            clearCart();
-            router.replace("/order"); // ✅ quay về màn hình order
-          },
+    const message =
+      "Bạn có muốn xóa tất cả các mục trong giỏ hàng và hủy giao dịch?";
+
+    if (Platform.OS === "web") {
+      if (window.confirm(message)) {
+        clearCart();
+        router.replace("/order");
+      }
+      return;
+    }
+
+    Alert.alert("Xác Nhận", message, [
+      { text: "Hủy", style: "cancel" },
+      {
+        text: "Xóa",
+        style: "destructive",
+        onPress: () => {
+          clearCart();
+          router.replace("/order");
         },
-      ]
-    );
+      },
+    ]);
   };
   // A ref closes the gap before React can render the disabled button.
   const submitting = useRef(false);

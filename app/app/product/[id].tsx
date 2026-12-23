@@ -31,7 +31,17 @@ export default function ProductDetailScreen() {
       const ref = doc(db, "Products", String(id));
       const snap = await getDoc(ref);
       if (snap.exists()) {
-        setProduct(snap.data());
+        const data = snap.data();
+        setProduct(data);
+
+        // Chọn size mặc định theo thứ tự ưu tiên FR-05: M -> S -> L
+        const sizes = data?.Sizes ?? {};
+        const defaultSize = (["M", "S", "L"] as const).find(
+          (size) => Number(sizes[size]) > 0
+        );
+        if (defaultSize) {
+          setSelectedSize(defaultSize);
+        }
       }
     };
     fetchProduct();
