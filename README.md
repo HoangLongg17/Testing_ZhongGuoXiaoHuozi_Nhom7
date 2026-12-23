@@ -19,7 +19,7 @@ Phạm Ngọc Duy - Chi tiết sản phẩm, giỏ hàng và các ngưỡng tíc
 > **Repository mã nguồn ứng dụng** – https://github.com/HoangLongg17/Coffee-App_TELIET  
 > **Repository nộp tài liệu kiểm thử** – https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7  
 > **Ngày lập kế hoạch** – 03/11/2026  
-> **Hồ sơ nhóm** – [Excel kiểm thử](docs/4_HoSoKiemThu_Nhom07.xlsx) · [Đặc tả TELIET](docs/TELIET_SRS.md) · [Tự động hóa và hồi quy](docs/step7/README.md)  
+> **Hồ sơ nhóm** – [Excel kiểm thử](https://docs.google.com/spreadsheets/d/1OXe4AkBHXOESBorPyVqZQFcdWZjjF_-UnmNVoC0CT6o/edit?gid=912612947#gid=912612947) · [Đặc tả TELIET](docs/TELIET_SRS.md) · [Tự động hóa và hồi quy](docs/step7/README.md)  
 > **Hướng dẫn chạy kiểm thử** – [Cấu trúc repo và cách chạy kiểm thử](#cấu-trúc-repo-và-cách-chạy-kiểm-thử)
 
 ---

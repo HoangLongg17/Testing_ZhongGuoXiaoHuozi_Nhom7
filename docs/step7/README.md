@@ -2,7 +2,7 @@
 
 **Nhóm 7 – ZhongGuoXiaoHuozi · COMP1307**
 
-[Hướng dẫn cài đặt](../../README.md#cấu-trúc-repo-và-cách-chạy-kiểm-thử) · [Hồ sơ kiểm thử](../4_HoSoKiemThu_Nhom07.xlsx) · [Cấu hình CI](../../.github/workflows/ci.yml) · [Kết quả tại d095dc7](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/actions/runs/51106606736)
+[Hướng dẫn cài đặt](../../README.md#cấu-trúc-repo-và-cách-chạy-kiểm-thử) · [Hồ sơ kiểm thử](https://docs.google.com/spreadsheets/d/1OXe4AkBHXOESBorPyVqZQFcdWZjjF_-UnmNVoC0CT6o/edit?gid=912612947#gid=912612947) · [Cấu hình CI](../../.github/workflows/ci.yml) · [Kết quả tại d095dc7](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/actions/runs/51106606736)
 
 ## 1. Phạm vi kiểm thử tự động
 
