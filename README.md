@@ -1,23 +1,26 @@
 # Testing_ZhongGuoXiaoHuozi_Nhom7
-49.01.104.084 - Nguyễn Lương Hoàng Long - Đăng ký, đăng nhập và kiểm tra khách chưa đăng nhập bị chặn đặt hàng — FR-01, FR-02 và điều kiện ở FR-09
 
-49.01.104.029 - Hoàng Đạo Duy Đạt - Thiết kế test case
+Nguyễn Lương Hoàng Long - Đăng ký, đăng nhập và chặn khách chưa đăng nhập đặt hàng (FR-01, FR-02 và một phần FR-09).
 
-49.101.104.054- Nguyễn Văn Đoàn Bảo Huy - Phân tích yêu cầu 
+Hoàng Đạo Duy Đạt - Trang chủ, hiển thị ưu đãi, tìm kiếm, chọn cửa hàng và thời gian nhận hàng (FR-03, FR-04, FR-08).
 
-49.01.104.022 - Phạm Ngọc Duy - Thực hiện kiểm thử
-# KẾ HOẠCH KIỂM THỬ NHÁP – TELIET APP
+Nguyễn Văn Đoàn Bảo Huy - Tạo đơn, hủy đơn, xác nhận nhận hàng, cập nhật điểm DRIPS và tổng chi tiêu (FR-09, FR-10, FR-11).
 
-> **Trạng thái:** Bản nháp
-> **Học phần:** COMP1307 – Kiểm thử phần mềm cơ bản  
-> **Nhóm/Lớp:** Nhóm 7 – 2611COMP130702  
-> **Đề tài:** Kiểm thử ứng dụng đặt đồ uống tích điểm trên Android  
-> **Đối tượng kiểm thử:** TELIET App – Ứng dụng đặt đồ uống và tích điểm khách hàng  
-> **Phiên bản tài liệu yêu cầu:** TELIET_SRS v1.0 (ngày 02/11/2026)  
-> **Repository mã nguồn ứng dụng:** https://github.com/HoangLongg17/Coffee-App_TELIET  
-> **Repository nộp tài liệu kiểm thử:** https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7  
-> **Ngày lập kế hoạch:** 03/11/2026  
-> **Hạn nộp tiểu luận:**
+Phạm Ngọc Duy - Chi tiết sản phẩm, giỏ hàng và các ngưỡng tích điểm DRIPS (FR-05, FR-06, FR-11).
+
+# KẾ HOẠCH KIỂM THỬ – TELIET APP
+
+> **Trạng thái** – 80/80 ca thủ công đã chạy. Lần đầu có 70 ca đạt và 10 ca không đạt. Trong 8 lỗi ghi nhận, 6 lỗi đã đóng và 2 lỗi còn mở.  
+> **Học phần** – COMP1307 – Kiểm thử phần mềm cơ bản  
+> **Nhóm/Lớp** – Nhóm 7 – 2611COMP130702  
+> **Đề tài** – Kiểm thử ứng dụng đặt đồ uống TELIET  
+> **Đối tượng kiểm thử** – TELIET App 1.0.0 trên Android và Expo Web  
+> **Phiên bản tài liệu yêu cầu** – TELIET_SRS v1.0 (02/11/2026)  
+> **Repository mã nguồn ứng dụng** – https://github.com/HoangLongg17/Coffee-App_TELIET  
+> **Repository nộp tài liệu kiểm thử** – https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7  
+> **Ngày lập kế hoạch** – 03/11/2026  
+> **Hồ sơ nhóm** – [Excel kiểm thử](docs/4_HoSoKiemThu_Nhom07.xlsx) · [Đặc tả TELIET](docs/TELIET_SRS.md) · [Tự động hóa và hồi quy](docs/step7/README.md)  
+> **Hướng dẫn chạy kiểm thử** – [Cấu trúc repo và cách chạy kiểm thử](#cấu-trúc-repo-và-cách-chạy-kiểm-thử)
 
 ---
 
@@ -25,179 +28,237 @@
 
 ### 1.1. Mục đích
 
-Lập kế hoạch cho hoạt động kiểm thử chức năng của TELIET App trên Android, căn cứ theo TELIET_SRS v1.0 và phạm vi đã đăng ký trong Phiếu đăng ký đề tài của Nhóm 7. Kế hoạch này xác định phạm vi, cách tiếp cận, điều kiện thực hiện, rủi ro, phân công và lịch trình để các thành viên phối hợp thực hiện.
+TELIET cho phép khách hàng chọn đồ uống, đặt hàng và tích điểm DRIPS khi nhận đơn. Nhóm 7 kiểm tra các chức năng này theo TELIET_SRS v1.0 và Phiếu đăng ký đề tài. Với mỗi giao dịch, nhóm đối chiếu thao tác trên giao diện với dữ liệu đơn hàng và số dư tài khoản trên Firebase Emulator.
 
 ### 1.2. Mục tiêu
 
-1. Kiểm tra chức năng đăng ký và đăng nhập đáp ứng các điều kiện dữ liệu đầu vào và xác thực đã mô tả trong SRS.
-2. Kiểm tra việc hiển thị sản phẩm, tìm kiếm theo tên và lọc theo danh mục.
-3. Kiểm tra thông tin chi tiết sản phẩm, lựa chọn size/số lượng, thao tác giỏ hàng và tính tổng tiền.
-4. Kiểm tra luồng đặt hàng: điều kiện người dùng, thông tin cửa hàng/phương thức nhận hàng/thời gian và dữ liệu đơn hàng được lưu.
-5. Kiểm tra quy tắc DRIPS: tính theo tổng tiền trước khuyến mãi, chỉ cộng khi xác nhận đã nhận hàng và không cộng khi đơn bị hủy.
-6. Ghi nhận, phân loại, theo dõi lỗi và tổng hợp kết quả kiểm thử làm căn cứ đánh giá chất lượng trong phạm vi đã chọn.
+1. Kiểm tra điều kiện đăng ký, đăng nhập và quyền đặt hàng của khách chưa đăng nhập.
+2. Kiểm tra sản phẩm và ưu đãi hiển thị trên trang chủ, kết quả tìm kiếm và bộ lọc danh mục.
+3. Đối chiếu giá theo kích cỡ, số lượng, cách gộp món và tổng tiền trong giỏ hàng.
+4. Kiểm tra thông tin nhận hàng, dữ liệu lưu trong Firestore và cách hệ thống xử lý khi người dùng nhấn đặt hàng nhiều lần.
+5. Xác minh điểm DRIPS được tính theo tổng tiền trước khuyến mãi, chỉ cộng một lần khi nhận hàng và không cộng khi hủy đơn.
+6. Ghi nhận lỗi, kiểm thử lại sau khi sửa và đánh giá các rủi ro còn lại trước khi phát hành.
 
 ### 1.3. Căn cứ và giới hạn quyền kiểm thử
 
-**“Tự xây dựng”**. Nhóm thực hiện kiểm thử trên bản ứng dụng và môi trường/dữ liệu thử nghiệm thuộc phạm vi nhóm được phép sử dụng. Không kiểm thử phá hoại, không truy cập hoặc thay đổi dữ liệu người dùng thật, không chạy kiểm thử trên môi trường production khi chưa có sự cho phép riêng.
+TELIET là ứng dụng do nhóm tự xây dựng. Nhóm dùng tài khoản và dữ liệu thử nghiệm trên Firebase Emulator, không tác động đến dữ liệu người dùng thật.
 
 ## 2. Phạm vi kiểm thử
 
 ### 2.1. Trong phạm vi
 
-Kiểm thử trên ứng dụng Android, tập trung vào 5 chức năng được ghi trong Phiếu đăng ký đề tài:
+Nhóm kiểm thử trực tiếp 10 yêu cầu chức năng thuộc 5 nhóm nghiệp vụ trên Android và Expo Web.
 
 | STT | Chức năng | Nội dung kiểm thử chính | Căn cứ SRS |
 |---:|---|---|---|
-| 1 | Đăng ký và đăng nhập | Dữ liệu bắt buộc; email/mật khẩu hợp lệ hoặc không hợp lệ; đăng ký thành công/thất bại; đăng nhập thành công/thất bại; điều hướng sau xác thực. | FR-01, FR-02 |
-| 2 | Xem, tìm kiếm và lọc sản phẩm | Danh sách sản phẩm; tìm theo tên; lọc theo danh mục; trường hợp không có kết quả; cập nhật danh sách khi đổi danh mục. | FR-03, FR-04 |
-| 3 | Chi tiết sản phẩm và giỏ hàng | Thông tin sản phẩm; giá theo size; ưu tiên size mặc định M, sau đó S rồi L; chọn số lượng; thêm/sửa/xóa; gộp cùng productId và size; tính tổng tiền. | FR-05, FR-06; mục 8.1 |
-| 4 | Đặt hàng | Chặn đặt hàng khi chưa đăng nhập; chọn cửa hàng và phương thức nhận hàng; kiểm tra thời gian nhận hàng; tạo đơn hàng trong Firestore với các trường theo SRS; trạng thái ban đầu là Đang chờ. | FR-08, FR-09; mục 8.4 |
-| 5 | Tích điểm DRIPS | Tính điểm theo totalBeforeDiscount; cập nhật drips và totalSpent khi xác nhận nhận hàng; không cộng điểm đối với đơn đã hủy. | FR-10, FR-11; mục 8.3 |
+| 1 | Đăng ký và đăng nhập | Kiểm tra dữ liệu bắt buộc, thông tin xác thực, họ tên chỉ có khoảng trắng và điều hướng sau đăng nhập. | FR-01, FR-02 |
+| 2 | Xem, tìm kiếm và lọc sản phẩm | Kiểm tra trang chủ, trạng thái ưu đãi, tìm kiếm phân biệt chữ hoa và chữ thường, lọc danh mục và kết quả rỗng. | FR-03, FR-04 |
+| 3 | Chi tiết sản phẩm và giỏ hàng | Chọn cỡ theo thứ tự M → S → L, cập nhật giá, gộp món cùng mã và cỡ, tính tổng tiền và xóa giỏ. | FR-05, FR-06 |
+| 4 | Đặt hàng | Chọn cửa hàng, phương thức, giờ nhận và kiểm tra quyền đặt hàng. Đối chiếu dữ liệu đơn mới và trạng thái ban đầu “Đang chờ”. | FR-08, FR-09 |
+| 5 | Trạng thái đơn hàng và tích điểm DRIPS | Theo dõi đơn, hủy hoặc xác nhận nhận hàng. Đối chiếu `drips` và `totalSpent` trước và sau giao dịch. | FR-10, FR-11 |
 
-**Lưu ý về phạm vi:** Việc kiểm tra chuyển trạng thái đơn hàng từ `Đang chờ` sang `Đã nhận hàng` hoặc `Đã hủy` được thực hiện ở mức cần thiết để xác minh quy tắc tích điểm DRIPS. Đây không phải là kiểm thử toàn diện mọi chức năng quản lý đơn hàng.
+Nhóm kiểm tra gián tiếp FR-07 qua ưu đãi hiển thị và giá trị đơn hàng, FR-12 qua dữ liệu tài khoản. Các ca này chưa đủ để kết luận về toàn bộ quy tắc áp dụng ưu đãi hoặc chức năng chỉnh sửa hồ sơ.
 
 ### 2.2. Ngoài phạm vi
 
-- Thanh toán trực tuyến qua cổng ngân hàng hoặc ví điện tử; SRS hiện mô tả phương thức thanh toán tại quầy.
-- Kiểm thử chuyên sâu hệ thống phân quyền quản trị viên.
-- Quản lý kho tồn hàng đầu vào.
-- Chat, AI hoặc nhắn tin nội bộ.
-- Báo cáo doanh thu và thống kê quản trị chi tiết.
-- Phân loại thành viên/cấp bậc khách hàng mở rộng.
-- Kiểm thử riêng chuyên sâu toàn bộ quy tắc khuyến mãi fixed/percent/gift. Dữ liệu khuyến mãi chỉ được xem xét khi cần xác minh dữ liệu đơn hàng và tổng tiền trước khuyến mãi cho DRIPS.
-- Kiểm thử trên iOS và Web; phạm vi đề tài đăng ký là ứng dụng Android.
-- Kiểm thử tải/hiệu năng chuyên sâu, kiểm thử xâm nhập và đánh giá bảo mật chuyên sâu.
+- Thanh toán trực tuyến qua ngân hàng hoặc ví điện tử. Đặc tả hiện hành quy định thanh toán tại quầy.
+- Quản trị hệ thống, quản lý tồn kho và báo cáo doanh thu.
+- Kiểm thử trên iOS, đo hiệu năng dưới tải và đánh giá bảo mật chuyên sâu.
 
 ## 3. Cách tiếp cận và phương pháp kiểm thử
 
 ### 3.1. Cách tiếp cận
 
-- **Kiểm thử dựa trên yêu cầu:** đối chiếu ca kiểm thử với các FR và quy tắc nghiệp vụ tương ứng trong TELIET_SRS v1.0.
-- **Kiểm thử hộp đen:** áp dụng phân vùng tương đương (EP) và phân tích giá trị biên (BVA) cho email, mật khẩu, số lượng, giá trị đơn hàng và tổng tiền trước khuyến mãi dùng tính DRIPS.
-- **Bảng quyết định/chuyển trạng thái:** kiểm tra điều kiện đăng nhập, quy tắc gộp giỏ hàng, điều kiện đặt hàng và chuyển trạng thái nhận hàng/hủy đơn liên quan đến DRIPS.
-- **Kiểm thử hộp trắng:** tập trung các hàm/logic đã nêu trong Phiếu đăng ký: kiểm tra đăng ký/đăng nhập; tìm kiếm/lọc; lấy giá theo size; thêm sản phẩm vào giỏ; cập nhật số lượng; tính tổng tiền giỏ hàng; tính DRIPS; xác nhận nhận hàng và cập nhật điểm/tổng tiền.
-- **Kiểm thử theo lớp:** Unit Test cho logic độc lập; UI Test cho thao tác trên Android; Integration Test cho tương tác Firebase Authentication/Firestore; Regression Test cho luồng đã kiểm thử sau khi sửa lỗi.
-- **Ưu tiên theo rủi ro:** ưu tiên xác thực, dữ liệu đơn hàng, giỏ hàng và DRIPS vì sai sót có thể ảnh hưởng đến quyền đặt hàng, số tiền hoặc điểm khách hàng.
+- **Kiểm thử dựa trên yêu cầu.** Nhóm đối chiếu kết quả mong đợi với SRS và liên kết mã ca với yêu cầu trong ma trận truy vết (RTM).
+- **Kiểm thử hộp đen.** Nhóm dùng phân vùng tương đương (EP), phân tích giá trị biên (BVA), bảng quyết định và chuyển trạng thái để chọn dữ liệu và các luồng cần kiểm tra.
+- **Kiểm thử hộp trắng.** Nhóm phân tích đồ thị luồng điều khiển, độ phức tạp chu trình và đường cơ sở, sau đó dùng Jest và Istanbul để đo độ bao phủ.
+- **Kiểm thử thăm dò.** Phiên ET-01 trên Android tập trung vào thao tác đặt và nhận đơn liên tiếp. Phiên ET-02 trên Web kiểm tra chọn cỡ, cập nhật số lượng và xóa giỏ.
+- **Kiểm thử hồi quy.** Nhóm chạy lại các bộ kiểm thử liên quan đến từng bản sửa. Với đơn hàng, nhóm đối chiếu số bản ghi, trạng thái đơn, điểm và tổng chi tiêu. Kết quả Jest và kết quả kiểm tra lại trên ứng dụng được ghi riêng.
 
-### 3.2. Công cụ dự kiến
+### 3.2. Công cụ sử dụng
 
-| Hạng mục | Công cụ theo Phiếu đăng ký | Mục đích |
+| Hạng mục | Công cụ | Mục đích |
 |---|---|---|
-| Unit Test | Jest + jest-expo | Kiểm thử logic kiểm tra dữ liệu, giỏ hàng, tính tổng tiền và DRIPS. |
-| UI Test | PlayWright | Tự động hóa thao tác giao diện Android cho các luồng đã chọn. |
-| API/Integration | Firebase Emulator Suite | Kiểm thử tích hợp Firebase Authentication và Firestore trong môi trường thử nghiệm. |
-| CI | GitHub Actions | Tự động chạy các bước kiểm thử phù hợp khi có cập nhật mã nguồn. |
-| Quản lý lỗi | GitHub Issues | Ghi nhận mô tả lỗi, bước tái hiện, kết quả mong đợi/thực tế, mức độ và trạng thái xử lý. |
-
-Các công cụ trên là công cụ **dự kiến** theo Phiếu đăng ký; nhóm cần kiểm tra cấu hình và script thực tế của repository trước khi thiết lập chạy tự động.
+| Kiểm thử đơn vị và hộp trắng | Jest, Istanbul | Kiểm tra logic nghiệp vụ, đo độ bao phủ câu lệnh, nhánh, hàm và dòng lệnh. |
+| Kiểm thử giao diện | Playwright, Chromium | Chạy các kịch bản xác thực và quyền đặt hàng trên Expo Web bằng Page Object. |
+| Kiểm thử tích hợp/API | Node.js, Firebase Emulator Suite | Đối chiếu dữ liệu đơn hàng và tài khoản trong môi trường giả lập. |
+| Tích hợp liên tục | GitHub Actions | Chạy kiểm thử khi có `push` hoặc `pull_request` và lưu báo cáo. |
+| Quản lý lỗi | GitHub Issues, hồ sơ Excel | Liên kết mã ca, lỗi, minh chứng và kết quả kiểm thử lại. |
 
 ### 3.3. Dữ liệu kiểm thử trọng tâm
 
-| Trường/đối tượng | Dữ liệu hoặc điểm kiểm tra dự kiến | Mục đích |
+| Trường/đối tượng | Dữ liệu hoặc điểm kiểm tra | Mục đích |
 |---|---|---|
-| Email | Bỏ trống, sai định dạng, hợp lệ; tài khoản tồn tại/không tồn tại khi đăng nhập | EP và kiểm tra xác thực |
-| Mật khẩu | Bỏ trống, thông tin sai, thông tin hợp lệ | EP và kiểm tra xác thực; không tự đặt giới hạn độ dài vì SRS chưa nêu |
-| Từ khóa/danh mục | Từ khóa có kết quả/không có kết quả; các danh mục TRÀ SỮA, FREEZE, CÀ PHÊ, TRÀ, KHÁC | Kiểm tra tìm kiếm và lọc |
-| Size sản phẩm | S, M, L; sản phẩm thiếu một hoặc nhiều mức giá; kiểm tra ưu tiên M → S → L | Kiểm tra giá theo size |
-| Số lượng | 0, 1, 2; giảm số lượng về 0 | Kiểm tra biên và quy tắc xóa khỏi giỏ |
-| Tổng tiền trước khuyến mãi | 9.999, 10.000, 10.001; 19.999, 20.000, 20.001 VNĐ | Kiểm tra ranh giới công thức DRIPS |
-| Đơn hàng/trạng thái | Đang chờ, Đã nhận hàng, Đã hủy | Kiểm tra chuyển trạng thái và điều kiện cộng điểm |
+| Email và mật khẩu | Bỏ trống từng trường, sai thông tin, tài khoản hợp lệ | Xác minh điều kiện đăng nhập. |
+| Họ tên | Chuỗi rỗng, tên toàn khoảng trắng, tên có khoảng trắng ở hai đầu | Kiểm tra chuẩn hóa dữ liệu trước khi tạo tài khoản. |
+| Từ khóa và ưu đãi | Đổi chữ hoa/thường, từ khóa không khớp, ưu đãi bị tắt hoặc hết hạn | Đối chiếu kết quả tìm kiếm và điều kiện hiển thị. |
+| Kích cỡ | S, M, L và sản phẩm chỉ có S, L | Kiểm tra cỡ mặc định và đơn giá khi thiếu M. |
+| Số lượng | 0, 1, 2 và hai món cùng mã nhưng khác cỡ | Kiểm tra xóa món, gộp dòng và tính tiền. |
+| Tổng tiền trước khuyến mãi | 9.999, 10.000, 10.001 và 19.999 đồng | Xác nhận số điểm tương ứng là 0, 1, 1 và 1 theo `floor(totalBeforeDiscount / 10000)`. |
+| Trạng thái đơn | Đang chờ, đã nhận hàng, đã hủy và thao tác xác nhận lặp | Kiểm tra mỗi đơn hợp lệ chỉ được cộng điểm một lần. |
 
-SRS không quy định giới hạn chiều dài mật khẩu hoặc mọi ràng buộc số học khác.
 ## 4. Tiêu chí đầu vào và đầu ra
 
 ### 4.1. Tiêu chí đầu vào (Entry Criteria)
 
-Chỉ bắt đầu vòng kiểm thử chính khi đáp ứng các điều kiện sau:
-
-1. TELIET_SRS v1.0 và Phiếu đăng ký đề tài đã được nhóm thống nhất làm căn cứ kiểm thử.
-2. Có bản ứng dụng TELIET có thể cài đặt/chạy trên thiết bị Android hoặc Android Emulator.
-3. Có môi trường Firebase thử nghiệm được nhóm cho phép sử dụng (Firebase Emulator Suite hoặc dự án phát triển riêng); không dùng dữ liệu người dùng thật khi chưa được cho phép.
-4. Có dữ liệu mẫu cần thiết cho sản phẩm, tài khoản, giỏ hàng và đơn hàng; có tài khoản thử nghiệm cho luồng đăng ký/đăng nhập.
-5. Các thành viên có quyền truy cập repository mã nguồn và repository kiểm thử của Nhóm 7.
-6. Các công cụ dự kiến đã được cài đặt/cấu hình ở mức cần thiết; có người phụ trách và cách ghi nhận lỗi.
+1. Nhóm thống nhất phiên bản SRS, phạm vi và kết quả mong đợi của từng ca.
+2. Ứng dụng chạy được trên nền tảng cần kiểm tra và người thực hiện xác định được phiên bản đang dùng.
+3. Tài khoản, sản phẩm và dữ liệu thử đã sẵn sàng. Người kiểm thử đọc được trạng thái ban đầu của giỏ, đơn hàng và tài khoản.
+4. Thành viên có quyền truy cập kho mã, dịch vụ giả lập và nơi lưu minh chứng.
+5. Nhóm xác định các luồng cần chạy lại khi có bản sửa.
 
 ### 4.2. Tiêu chí đầu ra (Exit Criteria)
 
-Kết thúc vòng kiểm thử khi:
+1. Mỗi ca trong phạm vi có kết quả hoặc lý do chưa chạy và liên kết đến yêu cầu tương ứng.
+2. Nhật ký ghi người chạy, ngày chạy, phiên bản, môi trường, trạng thái và minh chứng.
+3. Mỗi sai lệch có dữ liệu, bước tái hiện, kết quả mong đợi và kết quả thực tế.
+4. Lỗi có mã theo dõi, mức độ nghiêm trọng và người phụ trách. Lỗi chặn hoặc nghiêm trọng đã được xử lý hoặc có quyết định chấp nhận rủi ro.
+5. Báo cáo tổng hợp kết quả thực thi, kiểm thử lại và các rủi ro còn tồn tại.
 
-1. Tất cả ca kiểm thử đã được duyệt trong phạm vi 5 chức năng được thực thi hoặc được ghi rõ lý do chưa thể thực thi.
-2. Mỗi ca kiểm thử có kết quả Pass/Fail/Blocked và bằng chứng phù hợp (ảnh chụp, log hoặc dữ liệu kiểm tra).
-3. Lỗi phát hiện được ghi nhận trên GitHub Issues, có mức độ ưu tiên, bước tái hiện và người theo dõi.
-4. Không còn lỗi mức nghiêm trọng/chặn (Blocker/Critical) chưa được xử lý hoặc chưa có quyết định chấp nhận rủi ro của nhóm.
-5. Các lỗi mức cao còn tồn tại (nếu có) được mô tả rõ, đánh giá ảnh hưởng và báo cáo trong kết quả kiểm thử.
-6. Hoàn thành báo cáo tổng kết gồm phạm vi thực tế, số ca đã chạy, số Pass/Fail/Blocked, danh sách lỗi và các giới hạn còn lại.
+Đến cuối đợt, nhóm đã chạy 80/80 ca thủ công. Tiêu chí xử lý lỗi nghiêm trọng chưa đạt vì BUG-01 vẫn còn mở và chưa có quyết định chấp nhận rủi ro hiển thị sai giá.
 
 ## 5. Rủi ro kiểm thử
 
-Thang điểm sơ bộ:
-- **K – Khả năng xảy ra:** 1 (hiếm) đến 5 (rất thường xuyên).
-- **A – Ảnh hưởng:** 1 (rất thấp) đến 5 (rất nghiêm trọng).
-- **Điểm rủi ro = K × A.** Mức tham khảo: 1–4 thấp; 5–9 trung bình; 10–16 cao; 17–25 rất cao.
+Nhóm chấm khả năng xảy ra (K) và mức ảnh hưởng (A) trên thang 1–5. **Điểm rủi ro = K × A.** Ma trận nhiệt ở Bảng 10 của báo cáo và sheet `RuiRo` dùng chung bốn khoảng điểm, gồm xanh nhạt (1–5), xanh đậm (6–11), vàng (12–15) và cam (16–25).
 
-| STT | Rủi ro | K | A | K × A | Mức | Biện pháp giảm thiểu |
-|---:|---|---:|---:|---:|---|---|
-| 1 | Firebase Authentication/Firestore hoặc cấu hình môi trường thử nghiệm không sẵn sàng, làm gián đoạn đăng ký, đăng nhập và lưu đơn hàng. | 3 | 5 | 15 | Cao | Chuẩn bị Firebase Emulator/dự án test trước; kiểm tra kết nối và quyền truy cập; chuẩn bị dữ liệu thử nghiệm dự phòng; ghi log lỗi môi trường riêng với lỗi ứng dụng. |
-| 2 | Dữ liệu tài khoản thiếu/sai hoặc xử lý email, mật khẩu không đúng, dẫn đến đăng ký/đăng nhập sai hoặc không hiển thị thông báo phù hợp. | 3 | 4 | 12 | Cao | Thiết kế EP cho dữ liệu trống, sai định dạng và hợp lệ; dùng tài khoản thử nghiệm; kiểm tra cả kết quả xác thực và thông báo trên UI. |
-| 3 | Dữ liệu sản phẩm thiếu Name, Category hoặc Sizes/giá theo size, khiến danh sách/chi tiết sản phẩm hiển thị sai hoặc phát sinh lỗi. | 3 | 4 | 12 | Cao | Chuẩn bị dữ liệu mẫu có đủ trường và dữ liệu thiếu trường; kiểm tra null-safe; kiểm tra giá theo thứ tự ưu tiên M → S → L. |
-| 4 | Logic giỏ hàng gộp sai sản phẩm/size, xử lý số lượng bằng 0 không đúng hoặc tính tổng tiền sai. | 3 | 4 | 12 | Cao | Viết ca kiểm thử cùng id+cùng size, cùng id+khác size, khác id; kiểm tra số lượng 0/1/2 và đối chiếu tổng unitPrice × quantity. |
-| 5 | Đặt hàng khi thiếu đăng nhập hoặc thiếu store/method/time; đơn hàng thiếu trường bắt buộc hoặc trạng thái ban đầu không đúng. | 3 | 5 | 15 | Cao | Kiểm tra guest và người dùng đã đăng nhập; thử dữ liệu null/thiếu; đối chiếu document Orders với danh sách trường và trạng thái trong SRS; chỉ chạy trên môi trường test được phép. |
-| 6 | Tính DRIPS sai do dùng total sau khuyến mãi thay vì totalBeforeDiscount, sai mốc 10.000 VNĐ hoặc cộng điểm cho đơn đã hủy. | 4 | 5 | 20 | Rất cao | Kiểm tra BVA quanh các mốc 10.000; xác minh nguồn totalBeforeDiscount; kiểm tra nhánh Đang chờ → Đã nhận hàng và Đang chờ → Đã hủy; đối chiếu drips và totalSpent sau xử lý. |
+| Mã | Loại | Rủi ro | K | A | K × A | Màu | Biện pháp giảm thiểu |
+|---|---|---|---:|---:|---:|---|---|
+| R1 | Dự án | Firebase gián đoạn | 3 | 5 | 15 | Vàng | Kiểm tra kết nối, quyền truy cập và bản sao dữ liệu trước khi chạy. |
+| R2 | Sản phẩm | Xác thực sai | 3 | 4 | 12 | Vàng | Thử dữ liệu trống, sai và hợp lệ. Đối chiếu phiên đăng nhập với màn hình. |
+| R3 | Sản phẩm | Thiếu tên, giá hoặc kích cỡ | 3 | 4 | 12 | Vàng | Lần lượt bỏ từng trường và kiểm tra thứ tự chọn cỡ M, S, L cùng đơn giá. |
+| R4 | Sản phẩm | Gộp sai món hoặc tính sai tổng | 3 | 4 | 12 | Vàng | Đối chiếu mã, cỡ, số lượng và tính lại thành tiền từng dòng. |
+| R5 | Sản phẩm | Đặt khi chưa đăng nhập, ghi sai hoặc trùng đơn | 3 | 5 | 15 | Vàng | Thử với khách và tài khoản đã đăng nhập. Nhấn đặt hai lần, đếm đơn mới và kiểm tra chủ đơn. |
+| R6 | Sản phẩm | Cộng sai điểm hoặc sai chi tiêu | 4 | 5 | 20 | Cam | Thử sát ngưỡng 10.000 đồng, đơn giảm giá, đơn hủy và xác nhận lặp. |
 
 ## 6. Phân công thành viên
 
-| Thành viên | Vai trò theo phiếu | Phân công đề xuất |
-|---|---|---|
-| Nguyễn Lương Hoàng Long – 49.01.104.084 | Trưởng nhóm | Điều phối kế hoạch và tiến độ; rà soát SRS/phạm vi; tham gia vào các hoạt động kiểm thử; tổng hợp kết quả; kiểm tra Pull Request và bản nộp cuối. |
-| Hoàng Đạo Duy Đạt – 49.01.104.029 | Thành viên | Thiết kế và thực hiện kiểm thử đăng ký/đăng nhập; chuẩn bị dữ liệu tài khoản; ghi nhận lỗi liên quan xác thực. |
-| Phạm Ngọc Duy – 49.01.104.022 | Thành viên | Thiết kế và thực hiện kiểm thử tìm kiếm/lọc, chi tiết sản phẩm và giỏ hàng; kiểm tra giá size, số lượng và tổng tiền. |
-| Nguyễn Văn Đoàn Bảo Huy – 49.01.104.054 | Thành viên | Thiết kế và thực hiện kiểm thử đặt hàng và DRIPS; kiểm tra document đơn hàng, trạng thái, drips và totalSpent. |
+| Thành viên | Vai trò theo phiếu | Công việc thực hiện | Pass | Fail |
+|---|---|---|---:|---:|
+| Nguyễn Lương Hoàng Long | Trưởng nhóm | Điều phối nhóm, kiểm thử xác thực, quyền đặt hàng của khách và tự động hóa giao diện bằng Playwright. | 19 | 1 |
+| Hoàng Đạo Duy Đạt | Thành viên | Kiểm thử trang chủ, ưu đãi, tìm kiếm, cửa hàng, phương thức và giờ nhận. Kiểm thử hồi quy bộ lọc bằng Jest. | 16 | 4 |
+| Phạm Ngọc Duy | Thành viên | Kiểm thử giá theo cỡ, giỏ hàng và ngưỡng DRIPS. Đo độ bao phủ các hàm mô phỏng bằng Istanbul. | 17 | 3 |
+| Nguyễn Văn Đoàn Bảo Huy | Thành viên | Kiểm thử tạo, hủy và nhận đơn, đối chiếu điểm và tổng chi tiêu trên Firestore. Tự động hóa kiểm thử đơn hàng và tích hợp CI. | 18 | 2 |
+| **Tổng** | **4 thành viên** | **80 ca thủ công, 20 ca mỗi người** | **70** | **10** |
 
-Tất cả thành viên cùng tham gia review ca kiểm thử, chạy Regression Test khi có bản sửa lỗi và hoàn thiện báo cáo. Trưởng nhóm theo dõi các công việc bị trễ hoặc bị chặn.
+Các cột Pass và Fail ghi kết quả lần chạy đầu trong sheet `Execution`. Không có ca bị chặn hoặc chưa chạy. Tỷ lệ đạt 87,5% tổng hợp nhiều phiên bản ứng dụng. Nhóm ghi riêng kết quả sau sửa để giữ nguyên số liệu ban đầu.
 
-## 7. Lịch trình và mốc đến hạn nộp tiểu luận
+## 7. Lịch trình thực hiện kiểm thử
 
-| Mốc | Thời điểm tương đối | Công việc | Sản phẩm bàn giao |
+| Mốc | Thời điểm | Công việc | Sản phẩm bàn giao |
 |---|---|---|---|
-| 1 | D-14 đến D-12 | Chốt phạm vi, đọc SRS, xác nhận môi trường và phân công | Kế hoạch kiểm thử nháp được nhóm review |
-| 2 | D-11 đến D-9 | Thiết kế checklist/ca kiểm thử; chuẩn bị dữ liệu và tài khoản test | Danh sách ca kiểm thử và dữ liệu test |
-| 3 | D-8 đến D-6 | Thực hiện Unit/UI/Integration Test cho đăng ký, đăng nhập, tìm kiếm, sản phẩm và giỏ hàng | Kết quả chạy test, bằng chứng và GitHub Issues |
-| 4 | D-5 đến D-4 | Kiểm thử đặt hàng, trạng thái đơn và DRIPS; kiểm tra các giá trị biên | Kết quả test đặt hàng/DRIPS, lỗi được cập nhật |
-| 5 | D-3 | Sửa lỗi trong khả năng, chạy Regression Test và rà soát phần còn tồn tại | Kết quả Regression Test, danh sách lỗi còn mở |
-| 6 | D-2 | Hoàn thiện báo cáo, đối chiếu yêu cầu và rà soát hình thức | Bản tiểu luận dự thảo được nhóm duyệt |
-| 7 | D-1 | Trưởng nhóm kiểm tra lần cuối, kiểm tra file và liên kết GitHub | Bản nộp cuối đã sẵn sàng |
-| 8 | D – [ngày hạn nộp chính thức] | Nộp tiểu luận theo hướng dẫn của giảng viên | Tiểu luận được nộp đúng hạn |
+| 1 | 03/11/2026 | Đọc đặc tả, xác định phạm vi và phân công | Kế hoạch kiểm thử ban đầu |
+| 2 | 08–09/12/2026 | Thực hiện 38 ca thủ công và phiên thăm dò trên Web | 34 ca đạt, 4 ca không đạt và biên bản ET-02 |
+| 3 | 13/12/2026 | Thực hiện 9 ca thủ công | 9 ca đạt |
+| 4 | 17/12/2026 | Thực hiện 33 ca thủ công và phiên thăm dò trên Android | 27 ca đạt, 6 ca không đạt và biên bản ET-01 |
+| 5 | Sau khi có bản sửa | Kiểm thử xác nhận, chạy hồi quy và đối chiếu dữ liệu | Kết quả kiểm thử lại, nhật ký CI và báo cáo độ bao phủ |
+| 6 | Trước khi nộp | Đối chiếu Excel, báo cáo, GitHub và minh chứng | Hồ sơ kiểm thử và báo cáo hoàn tất |
+
+Nhóm ước lượng ba công việc chính theo công thức `E = (O + 4M + P) / 6`. O, M và P lần lượt là số giờ công trong tình huống thuận lợi, thông thường và bất lợi.
+
+| Công việc | O | M | P | Giờ công kỳ vọng |
+|---|---:|---:|---:|---:|
+| Thiết kế và rà soát truy vết | 6 | 10 | 16 | 10,3 |
+| Thực thi và báo lỗi | 8 | 14 | 22 | 14,3 |
+| Hồi quy và tổng hợp | 5 | 9 | 17 | 9,7 |
+| **Tổng** | **19** | **33** | **55** | **34,3** |
+
+Tổng 34,3 giờ công là ước lượng kế hoạch của cả nhóm. Nhật ký thực thi ghi kết quả từng ca, không đo thời gian làm việc thực tế.
 
 ## 8. Quản lý lỗi trên GitHub
 
-- **Repository kiểm thử của nhóm:** https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7
-- **Repository mã nguồn ứng dụng:** https://github.com/HoangLongg17/Coffee-App_TELIET
-- **Quản lý lỗi:** tạo GitHub Issue cho mỗi lỗi; tiêu đề ngắn gọn; mô tả môi trường, điều kiện tiên quyết, bước tái hiện, kết quả mong đợi, kết quả thực tế, bằng chứng và mức độ ảnh hưởng.
+- **Repository kiểm thử của nhóm** – [Testing_ZhongGuoXiaoHuozi_Nhom7](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7)
+- **Repository mã nguồn ứng dụng** – [Coffee-App_TELIET](https://github.com/HoangLongg17/Coffee-App_TELIET)
+- **Quản lý lỗi** – [GitHub Issues](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/issues?q=is%3Aissue). Nhóm ghi mã ca, điều kiện ban đầu, môi trường, bước tái hiện, kết quả mong đợi, kết quả thực tế, mức độ nghiêm trọng, độ ưu tiên và minh chứng.
+
+Mười ca không đạt liên quan đến **8 lỗi**. Theo bảng Bug Report trong hồ sơ kiểm thử, nhóm đã đóng 6 lỗi. Hai lỗi còn mở là [BUG-01 – giá hiển thị 0 đồng khi thiếu cỡ M](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/issues/15) và [BUG-02 – nút xóa giỏ trên Web không phản hồi](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/issues/16). Nhóm đề nghị tạm hoãn phát hành rộng rãi đến khi sửa và kiểm tra lại `TC-PDET-02`, `TC-CART-08` và `TC-CART-09`.
 
 ## Lịch sử phiên bản
 
 | Phiên bản | Ngày | Nội dung |
 |---|---|---|
 | 0.2 | 21/12/2026 | Kế hoạch kiểm thử |
+| 0.3 | 23/12/2026 | Cập nhật phạm vi, phân công, kết quả thực thi, hồi quy và hướng dẫn chạy kiểm thử của cả nhóm. |
 
-## Cấu trúc repo và cách chạy White Box
+## Cấu trúc repo và cách chạy kiểm thử
 
-- app/: mã nguồn TELIET và cấu hình chạy ứng dụng.
-- tests/unit/: Jest White Box của Nguyễn Lương Hoàng Long.
-- tests/ui/: Playwright UI auth tests và Page Objects của Long.
-- tests/data/: ghi chú dữ liệu kiểm thử.
-- docs/: SRS, hồ sơ Excel và báo cáo coverage.
-- .github/workflows/ci.yml: chạy Jest coverage và Playwright UI tests khi push hoặc pull request.
+- [app/](app/) – Mã nguồn TELIET và [các lệnh npm](app/package.json).
+- [tests/unit/](tests/unit/) – Kiểm thử Jest của bốn thành viên.
+- [tests/ui/](tests/ui/) – Kịch bản Playwright và Page Object cho đăng nhập, đăng ký và thanh toán.
+- [tests/api/order/](tests/api/order/) – Kiểm thử giao dịch với Firebase Emulator.
+- [tests/data/](tests/data/) – Dữ liệu và ghi chú phục vụ kiểm thử.
+- [docs/](docs/) – Tài liệu yêu cầu, hồ sơ kiểm thử và báo cáo độ bao phủ.
+- [.github/workflows/ci.yml](.github/workflows/ci.yml) – Cấu hình GitHub Actions cho hai công việc `step7-long` và `step7-order`.
 
-Để chạy bộ kiểm thử Step 7 trên máy mới, cần Node.js 22 và npm. Trong PowerShell:
+Cài Git, Node.js kèm npm và JDK 21. Để chạy đúng môi trường của [GitHub Actions](.github/workflows/ci.yml), dùng Node.js 22 cho Jest chung và Playwright, Node.js 24 cho bộ đơn hàng. Có thể chuyển phiên bản bằng trình quản lý Node.js hoặc dùng hai môi trường riêng.
 
-    cd app
-    npm ci
-    npx playwright install chromium
-    npm run test:whitebox:coverage
-    npm run test:ui:long
+Nếu đã cài cả hai phiên bản qua nvm, dùng `nvm use 22` trước bước 2 và `nvm use 24` trước bước 3. Nếu dùng nvm-windows, chạy `nvm list` rồi dùng `nvm use` với số phiên bản đầy đủ đã cài. Kiểm tra phiên bản đang dùng bằng `node --version`.
 
-Cấu hình UI suite dùng Firebase Emulator mode với giá trị giả lập; không gọi Firebase production và không cần `.env.local`. `tests/ui/playwright.config.cjs` thiết lập môi trường này cho Expo Web. Khi chạy app hoặc emulator ngoài bộ UI này, sao chép app/.env.example thành app/.env.local và điền cấu hình môi trường thử nghiệm; không commit file `.env.local`. Xem app/FIREBASE_EMULATOR.md để khởi động emulator.
+### 1. Lấy mã nguồn
 
-Báo cáo Istanbul được tạo tại docs/coverage/whitebox/istanbul/index.html. Workflow CI chạy Jest và Playwright, sau đó lưu báo cáo coverage cùng HTML report làm artifacts.
+```powershell
+git clone https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7.git
+cd Testing_ZhongGuoXiaoHuozi_Nhom7
+```
 
+Thư mục vừa mở là **thư mục gốc**. Mã ứng dụng đã có trong `app/`. Các lệnh dưới đây dùng cấu hình thử nghiệm cục bộ, không cần tài khoản Firebase thật hay tệp `.env.local`.
+
+### 2. Chạy Jest của cả nhóm và Playwright trên Web
+
+Dùng **Node.js 22**. Từ thư mục gốc, chạy lần lượt các lệnh sau.
+
+```powershell
+node --version
+npm ci --ignore-scripts --prefix app
+cd app
+npx playwright install chromium
+npm run test:whitebox:coverage
+npm run test:ui:long
+cd ..
+```
+
+Trên Ubuntu mới cài, có thể dùng `npx playwright install --with-deps chromium` để cài cả thư viện hệ thống. [Playwright](tests/ui/playwright.config.cjs) tự khởi động Expo Web. Hãy đóng phiên Expo cũ trên cổng `8081` trước khi chạy để tránh dùng nhầm cấu hình.
+
+Bốn kịch bản giao diện kiểm tra đăng nhập với dữ liệu trống, chuyển sang đăng ký, từ chối họ tên chỉ có khoảng trắng và chặn khách chưa đăng nhập đặt hàng. Các [Page Object](tests/ui/pages/) lưu bộ định vị và thao tác trên từng màn hình.
+
+### 3. Chạy bộ đơn hàng và điểm DRIPS
+
+Chuyển sang **Node.js 24** và kiểm tra **JDK 21**. Từ thư mục gốc, cài lại các gói theo phiên bản Node.js đang dùng rồi chạy bộ kiểm thử.
+
+```powershell
+node --version
+java -version
+npm ci --ignore-scripts --prefix app
+node tests/order.cjs all
+```
+
+[Trình chạy đơn hàng](tests/order.cjs) hỗ trợ chạy riêng từng phần bằng cách thay `all` bằng `whitebox`, `unit` hoặc `api`. Phần API tự khởi động và dừng Firebase Emulator cho dự án `demo-teliet-huy-auto`. Lần chạy đầu cần Internet để tải trình giả lập.
+
+Nếu trình giả lập báo cổng đang dùng, kiểm tra cổng Auth `19099` và Firestore `18080` trong [cấu hình API](tests/api/order/firebase.test.json). Để chạy ứng dụng thủ công, mở hai terminal tại `app/` và làm theo [hướng dẫn Firebase Emulator](app/FIREBASE_EMULATOR.md). Thay đường dẫn ví dụ trong hướng dẫn bằng thư mục `app/` trên máy. Chỉ dùng dữ liệu thử nghiệm và giữ `.env.local` ngoài Git.
+
+### 4. Kiểm thử tự động và CI
+
+Khi có sự kiện `push` hoặc `pull_request`, [ci.yml](.github/workflows/ci.yml) chạy hai công việc. Kết quả dưới đây thuộc [lượt chạy 51106606736](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/actions/runs/51106606736) tại commit [`d095dc7`](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/commit/d095dc7d5f123874d8db2c3a71bfe258d940d6e5).
+
+| Công việc | Bộ kiểm thử | Kết quả | Báo cáo trên máy |
+|---|---|---:|---|
+| `step7-long` | [Jest chung](tests/unit/) | 44/44 | `docs/coverage/whitebox/istanbul/index.html` |
+| `step7-long` | [Playwright trên Chromium](tests/ui/auth-workflows.spec.cjs) | 4/4 | `docs/step7/playwright-report/index.html` |
+| `step7-order` | [Hộp trắng đơn hàng](tests/unit/order/whitebox.test.js) | 11/11 | `app/outputs/order/whitebox/index.html` |
+| `step7-order` | [Đơn vị đơn hàng](tests/unit/order/unit.test.cjs) | 33/33 | `app/outputs/order/unit/index.html` |
+| `step7-order` | [API với Firebase Emulator](tests/api/order/api.test.cjs) | 7/7 | Nhật ký trong terminal |
+
+**Bộ Jest chung** gồm 18 lượt xác thực, 11 lượt về trang chủ, tìm kiếm và nhận hàng, 4 lượt về giá, giỏ hàng và DRIPS và 11 lượt hộp trắng đơn hàng. Công việc `step7-order` chạy lại 11 lượt hộp trắng này. Nhóm chỉ tính 11 lượt này một lần khi tổng hợp.
+
+GitHub Actions lưu các gói `istanbul-whitebox-coverage`, `playwright-auth-report` và `order-reward-reports` trong 14 ngày. Để tải báo cáo, mở lượt chạy và chọn **Artifacts**.
+
+### 5. Hồi quy trước và sau khi sửa
+
+| Trường hợp | Trước khi sửa | Sau khi sửa |
+|---|---|---|
+| [Đăng ký](docs/step7/README.md) | Tại [`e00b468`](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/commit/e00b4680b36e47c5c4f0c7f4fc485e9098d19459), hệ thống chấp nhận tên toàn khoảng trắng và giữ khoảng trắng thừa ở hai đầu tên. | Chuẩn hóa bằng `trim()` trước khi kiểm tra và lưu. Cả 18 ca Jest xác thực đều đạt. |
+| [Ưu đãi và tìm kiếm](tests/unit/hoangDatDuyDat.test.js) | Tại [`f0e68c6`](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/actions/runs/51104234043), hai kiểm thử về hiệu lực ưu đãi và phân biệt hoa/thường thất bại. Jest chung đạt 42/44. | Tại [`d095dc7`](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/actions/runs/51106606736), cả 11 ca về trang chủ, tìm kiếm và nhận hàng đều đạt. Jest chung đạt 44/44. |
+| [Đặt và xác nhận đơn](tests/api/order/api.test.cjs) | Nhấn liên tiếp có thể tạo trùng đơn hoặc cộng điểm hai lần. | Sau bản sửa [`9779e93`](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/commit/9779e933b8ebe711cbc19d8e349ab047643fcdba), nhóm kiểm tra lại `TC-ORDER-10` và `TC-REWARD-05`. Nhấn hai lần vẫn chỉ tạo một đơn và mỗi đơn chỉ được cộng điểm một lần. |
+
+Nhật ký `Execution` chưa ghi nhận lần chạy lại `TC-PROMO-03` trên ứng dụng khi trạng thái ưu đãi thay đổi trong lúc trang chủ đang mở. Xem [phạm vi kiểm thử lại của từng bộ](docs/step7/README.md#3-hồi-quy-trước-và-sau-khi-sửa).
+
+Bộ [kiểm thử giá và giỏ hàng](tests/unit/phamNgocDuy.test.js) dùng các hàm mô phỏng. Ca thiếu cỡ M tái hiện BUG-01 bằng cách kiểm tra hàm trả về 0. Kết quả 4/4 của bộ này chưa xác nhận giao diện đã xử lý đúng trường hợp thiếu cỡ M hoặc xóa giỏ trên Web.
