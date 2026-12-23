@@ -4,12 +4,18 @@ Thư mục này lưu kết quả Istanbul từ hai lần đo riêng. Trong bản
 
 ## Kết quả theo mô-đun
 
-| Người phụ trách | Mô-đun | Câu lệnh | Nhánh | Hàm | Dòng lệnh |
-|---|---|---:|---:|---:|---:|
-| Long | [Đăng nhập và đăng ký](whitebox/istanbul/authHandlers.ts.html) | 26/26 (100%) | 18/18 (100%) | 4/4 (100%) | 26/26 (100%) |
-| Đạt | [Ưu đãi, tìm kiếm và nhận hàng](whitebox/istanbul/hoangDatDuyDatHandlers.ts.html) | 30/32 (93,75%) | 16/21 (76,19%) | 10/10 (100%) | 29/30 (96,66%) |
+Tại [`651d0cf`](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/actions/runs/51318542643), cả **44/44 ca Jest** của nhóm đều đạt. Bảng dưới đây đối chiếu số ca trên CI với từng báo cáo Istanbul. Nhóm tính 11 ca hộp trắng đơn hàng một lần dù cả hai công việc trên CI đều chạy các ca này.
 
-Mỗi ô ghi số mục đã thực thi trên tổng số mục được đo. Ví dụ, bộ kiểm thử của Đạt đã gọi đủ 10 hàm và đi qua 16 trong 21 nhánh. Tỷ lệ 76,19% là độ bao phủ nhánh của `hoangDatDuyDatHandlers.ts`.
+| Người phụ trách | Phạm vi | Jest | Lệnh | Nhánh | Hàm | Dòng |
+|---|---|---:|---:|---:|---:|---:|
+| Long | [Xác thực](whitebox/istanbul/authHandlers.ts.html) | 18/18 | 26/26 | 18/18 | 4/4 | 26/26 |
+| Đạt | [Ưu đãi, tìm kiếm và nhận hàng](whitebox/istanbul/hoangDatDuyDatHandlers.ts.html) | 11/11 | 30/32 | 16/21 | 10/10 | 29/30 |
+| Duy | [Giá, giỏ và điểm trên mô-đun mô phỏng](../../tests/unit/phamNgocDuyLogic.js) | 4/4 | 17/17 | 16/16 | 6/6 | 16/16 |
+| Huy | [Tạo và nhận đơn](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom7/actions/runs/51318542643/job/158535526483) | 11/11 | 46/46 | 30/30 | 9/9 | 44/44 |
+
+Cộng số nhánh trong bốn phạm vi đo, nhóm đã chạy qua **75/80 nhánh (93,75%)**. Tỷ lệ này chỉ áp dụng cho mã trong bảng. [Hồ sơ kiểm thử](../4_HoSoKiemThu_Nhom07.xlsx) lưu kết quả chi tiết ở trang `TongKet`.
+
+Mô-đun `hoangDatDuyDatHandlers.ts` đạt **16/21 nhánh (76,19%)**. Riêng hàm `filterProducts` đã đi qua cả 3 nhánh được ghi trong [LCOV](whitebox/istanbul/lcov.info). Năm nhánh còn thiếu thuộc phần lọc cửa hàng, kiểm tra lựa chọn nhận hàng và xử lý ưu đãi.
 
 ## Đối chiếu minh chứng
 

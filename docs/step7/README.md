@@ -21,6 +21,7 @@ Tại [`d095dc7`](https://github.com/HoangLongg17/Testing_ZhongGuoXiaoHuozi_Nhom
 **Cách đối chiếu hai công việc CI**
 
 - `step7-long` chạy bốn bộ Jest ở bốn dòng đầu (18 + 11 + 4 + 11 = 44 lượt) và 4 kịch bản Playwright.
+- [Bốn phạm vi đo của nhóm](../coverage/README.md) bao phủ **75/80 nhánh (93,75%)**. Riêng mô-đun ưu đãi, tìm kiếm và nhận hàng đạt 16/21 nhánh (76,19%), trong đó hàm lọc sản phẩm đạt 3/3 nhánh.
 - `step7-order` chạy 11 lượt hộp trắng, 33 lượt đơn vị và 7 lượt API. Trong 51 lượt này, 11 lượt hộp trắng cũng nằm trong bộ Jest chung.
 - Số lượt tự động được thống kê riêng với 80 ca thủ công ở sheet `Execution`.
 

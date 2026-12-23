@@ -249,6 +249,8 @@ Khi có sự kiện `push` hoặc `pull_request`, [ci.yml](.github/workflows/ci.
 
 **Bộ Jest chung** gồm 18 lượt xác thực, 11 lượt về trang chủ, tìm kiếm và nhận hàng, 4 lượt về giá, giỏ hàng và DRIPS và 11 lượt hộp trắng đơn hàng. Công việc `step7-order` chạy lại 11 lượt hộp trắng này. Nhóm chỉ tính 11 lượt này một lần khi tổng hợp.
 
+[Bốn phạm vi đo của nhóm](docs/coverage/README.md) bao phủ **75/80 nhánh (93,75%)**. Riêng mô-đun ưu đãi, tìm kiếm và nhận hàng đạt 16/21 nhánh (76,19%), trong đó hàm lọc sản phẩm đạt 3/3 nhánh.
+
 GitHub Actions lưu các gói `istanbul-whitebox-coverage`, `playwright-auth-report` và `order-reward-reports` trong 14 ngày. Để tải báo cáo, mở lượt chạy và chọn **Artifacts**.
 
 ### 5. Hồi quy trước và sau khi sửa
